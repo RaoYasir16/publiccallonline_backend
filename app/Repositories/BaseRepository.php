@@ -107,6 +107,22 @@ class BaseRepository implements IBaseRepository
     }
 
     /**
+     * Update record based on conditions
+     */
+    public function updateWhere(array $conditions, array $data): int
+    {
+        return $this->model->query()->where($conditions)->update($data);
+    }
+
+    /**
+     * Update or Create a record
+     */
+    public function updateOrCreate(array $conditions, array $data): Model
+    {
+        return $this->model->query()->updateOrCreate($conditions, $data);
+    }
+
+    /**
      * Delete record
      */
     public function delete(int $id): bool
@@ -117,7 +133,7 @@ class BaseRepository implements IBaseRepository
     /**
      * Get All Records paginated
      */
-    public function paginate(int $paginate = 10, array $conditions = [], array $relations = []): LengthAwarePaginator
+    public function paginate(int $paginate, array $conditions, array $relations = []): LengthAwarePaginator
     {
         return $this->model->query()->with($relations)->where($conditions)->latest()->paginate($paginate);
     }

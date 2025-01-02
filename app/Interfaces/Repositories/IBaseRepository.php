@@ -51,6 +51,16 @@ interface IBaseRepository
     public function update(int $id, array $data): ?Model;
 
     /**
+     * Update records based on conditions
+     */
+    public function updateWhere(array $conditions, array $data): int;
+
+    /**
+     * Update or Create a record
+     */
+    public function updateOrCreate(array $conditions, array $data): Model;
+
+    /**
      * Delete record
      */
     public function delete(int $id): bool;
@@ -58,7 +68,7 @@ interface IBaseRepository
     /**
      * Get All Records paginated
      */
-    public function paginate(int $paginate = 10, array $conditions = [], array $relations = []): LengthAwarePaginator;
+    public function paginate(int $paginate, array $conditions, array $relations = []): LengthAwarePaginator;
 
     /**
      * Return all data

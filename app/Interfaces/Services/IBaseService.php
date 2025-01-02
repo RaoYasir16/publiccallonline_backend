@@ -26,6 +26,16 @@ interface IBaseService
     public function update(int $id, array $data): ?Model;
 
     /**
+     * Update a record based on conditions
+     */
+    public function updateWhere(array $conditions, array $data): int;
+
+    /**
+     * Update or Create a record
+     */
+    public function updateOrCreate(array $conditions, array $data): Model;
+
+    /**
      * Delete record
      */
     public function delete(int $id): bool;

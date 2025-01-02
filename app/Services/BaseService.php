@@ -44,6 +44,22 @@ class BaseService implements IBaseService
     }
 
     /**
+     * Update a record based on conditions
+     */
+    public function updateWhere(array $conditions, array $data): int
+    {
+        return $this->repository->updateWhere($conditions, $data);
+    }
+
+    /**
+     * Update or Create a record
+     */
+    public function updateOrCreate(array $conditions, array $data): Model
+    {
+        return $this->repository->updateOrCreate($conditions, $data);
+    }
+
+    /**
      * Delete record
      */
     public function delete(int $id): bool
@@ -95,7 +111,7 @@ class BaseService implements IBaseService
     /**
      * Get All Records paginated
      */
-    public function allPaginated(int $paginate = 10, array $conditions = [], array $relations = []): LengthAwarePaginator
+    public function allPaginated(int $paginate, array $conditions = [], array $relations = []): LengthAwarePaginator
     {
         return $this->repository->paginate($paginate, $conditions, $relations);
     }
