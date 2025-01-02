@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Route;
 
 // Config API
-Route::get('config', [\App\Http\Controllers\API\ConfigController::class, 'index']);
+Route::get('config', [App\Http\Controllers\API\ConfigController::class, 'index']);
 
 // Authentication APIs
 Route::prefix('auth')->group(function (): void {

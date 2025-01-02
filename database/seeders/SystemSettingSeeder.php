@@ -4,7 +4,6 @@ namespace Database\Seeders;
 
 use App\Enums\SystemSettingEnum;
 use App\Services\SystemSettingService;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class SystemSettingSeeder extends Seeder
