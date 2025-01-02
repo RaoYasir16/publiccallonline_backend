@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers\API;
 
+use App\Enums\SystemSettingEnum;
 use App\Http\Controllers\Controller;
 use App\Services\SystemSettingService;
 use App\Trait\TransformData;
-use App\Transformers\API\SystemSettingTransformer;
 use Illuminate\Http\JsonResponse;
 
 class ConfigController extends Controller
@@ -35,8 +35,13 @@ class ConfigController extends Controller
      */
     public function index(): JsonResponse
     {
+        $dbConfigs = $this->service->all();
+        $configs = [];
+        foreach (SystemSettingEnum::cases() as $case) {
+            $configs[$case->value] = $dbConfigs->where('key', $case)->first()?->value ?? $case->name;
+        }
         return $this->returnJsonResponse(
-            data:$this->transformCollection($this->service->all(), new SystemSettingTransformer())
+            data:['data' => $configs]
         );
     }
 }
