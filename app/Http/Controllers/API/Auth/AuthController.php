@@ -4,10 +4,12 @@ namespace App\Http\Controllers\API\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\API\Auth\LoginRequest;
+use App\Http\Requests\API\Auth\RegisterRequest;
 use App\Services\UserService;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
@@ -55,5 +57,20 @@ class AuthController extends Controller
         $request->user()?->tokens()->delete();
 
         return $this->returnJsonResponse('Successfully Logged Out');
+    }
+
+    /**
+     * Register
+     * @return JsonResponse
+     */
+    public function register(RegisterRequest $request): JsonResponse
+    {
+        $validatedData = $request->validated();
+        $validatedData['password'] = Hash::make($validatedData['password']);
+        $this->service->create($validatedData);
+        return $this->returnJsonResponse(
+            "Registered successful",
+            ['token' => $this->service->attemptLogin($request->validated())]
+        );
     }
 }
