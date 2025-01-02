@@ -1,4 +1,4 @@
-# SayG CRM and HRM
+# Public Call Online Backend
 
 ## Requirements
 
@@ -37,8 +37,8 @@ php artisan migrate --seed
 ~ WIP ~
 
 ### API Collection
-~ WIP ~
+API collection is available on local and development mode on /docs/api route.
 
-## GitHub Workflow ( Must to be followed by anyone working on this repo)
+## GitHub Workflow ( Must be followed by anyone working on this repo)
 
 ~ WIP ~
