@@ -28,7 +28,9 @@ class SuperAdminSeeder extends Seeder
      */
     public function run(): void
     {
-        $this->service->create([
+        $this->service->updateOrCreate([
+            'email' => 'super@pco.com',
+        ], [
             'name' => 'Super Admin',
             'email' => 'super@pco.com',
             'password' => Hash::make("11223344"),
