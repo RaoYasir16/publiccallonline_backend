@@ -42,3 +42,7 @@ API collection is available on local and development mode on /docs/api route.
 ## GitHub Workflow ( Must be followed by anyone working on this repo)
 
 ~ WIP ~
+
+After taking pull on server of CTI install composer using this command
+
+`ea-php82 /opt/cpanel/composer/bin/composer install`
