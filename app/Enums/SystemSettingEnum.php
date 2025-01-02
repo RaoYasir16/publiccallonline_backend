@@ -15,4 +15,5 @@ enum SystemSettingEnum: string
     case ABOUT_US = 'about_us';
     case PLAY_STORE_CONFIG = 'play_store_config';
     case APP_STORE_CONFIG = 'app_store_config';
+    case APPLE_LOGIN_CONFIG = 'apple_login_config';
 }
