@@ -2,6 +2,9 @@
 
 use Illuminate\Support\Facades\Route;
 
+// Config API
+Route::get('config', [\App\Http\Controllers\API\ConfigController::class, 'index']);
+
 // Authentication APIs
 Route::prefix('auth')->group(function (): void {
     Route::post('register', [App\Http\Controllers\API\Auth\AuthController::class, 'register']);

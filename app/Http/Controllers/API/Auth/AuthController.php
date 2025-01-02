@@ -38,9 +38,10 @@ class AuthController extends Controller
      */
     public function login(LoginRequest $request): JsonResponse
     {
+        $data['token'] = $this->service->attemptLogin($request->validated());
         return $this->returnJsonResponse(
             "Login successful",
-            ['token' => $this->service->attemptLogin($request->validated())]
+            ['data' => $data]
         );
     }
 
@@ -68,9 +69,10 @@ class AuthController extends Controller
         $validatedData = $request->validated();
         $validatedData['password'] = Hash::make($validatedData['password']);
         $this->service->create($validatedData);
+        $data['token'] = $this->service->attemptLogin($request->validated());
         return $this->returnJsonResponse(
             "Registered successful",
-            ['token' => $this->service->attemptLogin($request->validated())]
+            ['data' => $data]
         );
     }
 }

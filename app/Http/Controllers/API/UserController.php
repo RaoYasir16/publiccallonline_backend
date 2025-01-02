@@ -13,7 +13,7 @@ class UserController extends Controller
     use TransformData;
 
     /**
-     * Get the authenticated User
+     * User
      *
      * @param Request $request
      * @return JsonResponse

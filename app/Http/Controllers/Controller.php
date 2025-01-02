@@ -15,10 +15,9 @@ abstract class Controller
         string $message = 'Request Processed Successfully',
         mixed  $data = []
     ): JsonResponse {
-        return response()->json([
+        return response()->json(array_merge([
             'success' => true,
             'message' => $message,
-            'data' => $data
-        ]);
+        ], $data), 200);
     }
 }
