@@ -3,6 +3,8 @@
 namespace App\Services;
 
 use App\Enums\SystemSettingEnum;
+use App\Enums\User\UserStatus;
+use App\Enums\User\UserTypeEnum;
 use App\Repositories\UserRepository;
 use Exception;
 use Firebase\JWT\JWT;
@@ -56,7 +58,7 @@ class UserService extends BaseService
      */
     public function attemptLogin($data): mixed
     {
-        if ( ! Auth::attempt($data)) {
+        if (!Auth::attempt($data)) {
             throw new AuthenticationException('Login Failed, Email or Password is incorrect');
         }
 
@@ -142,6 +144,8 @@ class UserService extends BaseService
                 'name' => implode('@', explode('@', $resData['email'], -1)),
                 'email' => $resData['email'],
                 'password' => Hash::make(Str::random(10)),
+                'user_type' => UserTypeEnum::NORMAL_USER,
+                'status' => UserStatus::ACTIVE,
             ]);
         }
 

@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\API\Auth;
 
+use App\Enums\User\UserStatus;
+use App\Enums\User\UserTypeEnum;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\API\Auth\LoginRequest;
 use App\Http\Requests\API\Auth\RegisterRequest;
@@ -84,6 +86,8 @@ class AuthController extends Controller
     {
         $validatedData = $request->validated();
         $validatedData['password'] = Hash::make($validatedData['password']);
+        $validatedData['user_type'] = UserTypeEnum::NORMAL_USER;
+        $validatedData['status'] = UserStatus::ACTIVE;
         $this->service->create($validatedData);
         $data['token'] = $this->service->attemptLogin($request->validated());
         return $this->returnJsonResponse(
