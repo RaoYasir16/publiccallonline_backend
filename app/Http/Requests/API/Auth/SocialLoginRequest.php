@@ -24,8 +24,6 @@ class SocialLoginRequest extends FormRequest
     {
         return [
             'token' => 'required',
-            'unique_id' => 'required',
-            'email' => 'required',
             'medium' => 'required|in:google,apple',
         ];
     }
