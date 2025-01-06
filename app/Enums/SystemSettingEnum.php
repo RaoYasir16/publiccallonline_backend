@@ -16,6 +16,7 @@ enum SystemSettingEnum: string
     case PLAY_STORE_CONFIG = 'play_store_config';
     case APP_STORE_CONFIG = 'app_store_config';
     case APPLE_LOGIN_CONFIG = 'apple_login_config';
+    case GOOGLE_LOGIN_CONFIG = 'google_login_config';
     case MAINTENANCE_MODE = 'maintenance_mode';
     case TIME_FORMAT = 'time_format';
     case CURRENCY_SYMBOL_POSITION = 'currency_symbol_position';
