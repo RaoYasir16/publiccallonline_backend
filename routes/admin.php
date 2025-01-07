@@ -34,9 +34,13 @@ Route::middleware('auth:admin')->group(function (): void {
     // Dashboard
     Route::get('/dashboard', [App\Http\Controllers\Admin\DashboardController::class, 'index'])->name('dashboard');
 
-    // Customers
+    // Users
     Route::resource('/customers', App\Http\Controllers\Admin\CustomerController::class);
     Route::resource('/freelancers', App\Http\Controllers\Admin\FreelancerController::class);
+
+    // Freelancer Categories
+    Route::resource('/freelancer-categories', App\Http\Controllers\Admin\FreelancerCategoryController::class);
+
 
     // User Activity
     Route::get('/activities', [App\Http\Controllers\Admin\UserActivityController::class, '__invoke'])->name('activities');

@@ -65,8 +65,15 @@
 
         <!-- Admins Management -->
         <li class="menu-header small text-uppercase">
-            <span class="menu-header-text">Admin Management</span>
+            <span class="menu-header-text">System Management</span>
         </li>
+        <li class="menu-item {{ request()->is('admin/freelancer-categories') ? 'active' : '' }}">
+            <a href="{{ route('admin.freelancer-categories.index') }}" class="menu-link">
+                <i class="menu-icon tf-icons ti ti-stack-2"></i>
+                Freelancer Categories
+            </a>
+        </li>
+
         <li class="menu-item {{ request()->is('admin/activities') ? 'active' : '' }}">
             <a href="{{ route('admin.activities') }}" class="menu-link">
                 <i class="menu-icon tf-icons ti ti-clipboard-list"></i>
