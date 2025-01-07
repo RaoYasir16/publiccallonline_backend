@@ -48,12 +48,18 @@
         </li>
         <!-- Art Gallery Management -->
         <li class="menu-header small text-uppercase">
-            <span class="menu-header-text">Art Gallery Management</span>
+            <span class="menu-header-text">Users Management</span>
         </li>
         <li class="menu-item {{ request()->is('admin/customers') ? 'active' : '' }}">
             <a href="{{ route('admin.customers.index') }}" class="menu-link">
                 <i class="menu-icon tf-icons ti ti-user-heart"></i>
                 Customers
+            </a>
+        </li>
+        <li class="menu-item {{ request()->is('admin/freelancers') ? 'active' : '' }}">
+            <a href="{{ route('admin.freelancers.index') }}" class="menu-link">
+                <i class="menu-icon tf-icons ti ti-user-cog"></i>
+                Freelancers
             </a>
         </li>
 

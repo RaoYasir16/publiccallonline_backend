@@ -36,6 +36,7 @@ Route::middleware('auth:admin')->group(function (): void {
 
     // Customers
     Route::resource('/customers', App\Http\Controllers\Admin\CustomerController::class);
+    Route::resource('/freelancers', App\Http\Controllers\Admin\FreelancerController::class);
 
     // User Activity
     Route::get('/activities', [App\Http\Controllers\Admin\UserActivityController::class, '__invoke'])->name('activities');
