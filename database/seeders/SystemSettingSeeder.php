@@ -30,29 +30,29 @@ class SystemSettingSeeder extends Seeder
     {
         foreach (SystemSettingEnum::cases() as $case) {
             $value = $case->name;
-            if ($case == SystemSettingEnum::COMPANY_LOGO) {
+            if (SystemSettingEnum::COMPANY_LOGO === $case) {
                 $value = 'logo.png';
-            } elseif ($case == SystemSettingEnum::APPLE_LOGIN_CONFIG) {
+            } elseif (SystemSettingEnum::APPLE_LOGIN_CONFIG === $case) {
                 $value = json_encode([
                     'login_medium' => 'apple',
                     'status' => true,
                     'client_id' => 'XXXXXX',
                 ]);
-            } elseif ($case == SystemSettingEnum::MAINTENANCE_MODE) {
+            } elseif (SystemSettingEnum::MAINTENANCE_MODE === $case) {
                 $value = false;
-            } elseif ($case == SystemSettingEnum::TIME_FORMAT) {
+            } elseif (SystemSettingEnum::TIME_FORMAT === $case) {
                 $value = 12;
-            } elseif ($case == SystemSettingEnum::CURRENCY_SYMBOL) {
+            } elseif (SystemSettingEnum::CURRENCY_SYMBOL === $case) {
                 $value = '$';
-            } elseif ($case == SystemSettingEnum::CURRENCY_SYMBOL_POSITION) {
+            } elseif (SystemSettingEnum::CURRENCY_SYMBOL_POSITION === $case) {
                 $value = 'left';
-            } elseif ($case == SystemSettingEnum::PLAY_STORE_CONFIG) {
+            } elseif (SystemSettingEnum::PLAY_STORE_CONFIG === $case) {
                 $value = json_encode([
                     "status" => true,
                     "link" => "https://play.google.com/store/apps/details?id=com.example",
                     "min_version" => "1.0.0",
                 ]);
-            } elseif ($case == SystemSettingEnum::APP_STORE_CONFIG) {
+            } elseif (SystemSettingEnum::APP_STORE_CONFIG === $case) {
                 $value = json_encode([
                     "status" => true,
                     "link" => "https://apps.apple.com/us/app/your-app-name/id1234567890",

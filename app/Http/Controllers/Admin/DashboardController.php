@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Enums\RolesEnum;
 use App\Enums\User\UserTypeEnum;
 use App\Http\Controllers\Controller;
 use App\Services\UserService;

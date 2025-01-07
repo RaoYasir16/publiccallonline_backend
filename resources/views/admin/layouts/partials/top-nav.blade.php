@@ -56,7 +56,7 @@
                             <div class="d-flex">
                                 <div class="flex-shrink-0 me-3">
                                     <div class="avatar avatar-online">
-                                        <img src="{{ asset('admin/img/avatars/no-avatar.png') }}" alt
+                                        <img src="{{ asset('assets/admin/img/avatars/no-avatar.png') }}" alt
                                              class="h-auto rounded-circle"/>
                                     </div>
                                 </div>

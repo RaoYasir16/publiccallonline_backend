@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Storage;
 use Laravel\Sanctum\HasApiTokens;
 use Spatie\Activitylog\LogOptions;
 use Spatie\Activitylog\Traits\LogsActivity;
@@ -20,6 +21,9 @@ class User extends Authenticatable implements MustVerifyEmail
     use LogsActivity;
     use Notifiable;
     use SoftDeletes;
+
+    // Storage Directories
+    public const PROFILE_PICTURE_STORAGE_DIRECTORY = "profile-pictures";
 
     /**
      * The attributes that are mass assignable.
@@ -33,6 +37,7 @@ class User extends Authenticatable implements MustVerifyEmail
         'password',
         'user_type',
         'status',
+        'profile_picture'
     ];
 
     /**
@@ -53,6 +58,19 @@ class User extends Authenticatable implements MustVerifyEmail
         return LogOptions::defaults()
             ->logFillable()
             ->logOnlyDirty();
+    }
+
+    /**
+     * Get Profile Picture Url
+     *
+     * @return string
+     */
+    public function getProfilePictureUrlAttribute(): string
+    {
+        if (Storage::disk('public')->exists($this->profile_picture)) {
+            return asset(Storage::disk('public')->url($this->profile_picture));
+        }
+        return asset('assets/admin/img/avatars/no-avatar.png');
     }
 
     /**

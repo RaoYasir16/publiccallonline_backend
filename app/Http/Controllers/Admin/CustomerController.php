@@ -7,9 +7,11 @@ use App\Enums\User\UserStatus;
 use App\Enums\User\UserTypeEnum;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\CustomerRequest;
+use App\Models\User;
 use App\Services\UserService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 
 class CustomerController extends Controller
 {
@@ -67,6 +69,7 @@ class CustomerController extends Controller
             $validatedData['password'] = Hash::make($validatedData['password']);
             $validatedData['user_type'] = UserTypeEnum::CUSTOMER;
             $validatedData['status'] = UserStatus::ACTIVE;
+            $validatedData['profile_picture'] = Storage::disk('public')->put(User::PROFILE_PICTURE_STORAGE_DIRECTORY, $validatedData['profile_picture']);
             $this->service->create($validatedData);
             return $this->returnJsonResponse('New Record Created Successfully');
         }
@@ -112,10 +115,15 @@ class CustomerController extends Controller
     {
         if (request()->ajax()) {
             $validatedData = $request->validated();
-            if (!empty($validatedData['password'])) {
+            if ( ! empty($validatedData['password'])) {
                 $validatedData['password'] = Hash::make($validatedData['password']);
             } else {
                 unset($validatedData['password']);
+            }
+            if ( ! empty($validatedData['profile_picture'])) {
+                $validatedData['profile_picture'] = Storage::disk('public')->put(User::PROFILE_PICTURE_STORAGE_DIRECTORY, $validatedData['profile_picture']);
+            } else {
+                unset($validatedData['profile_picture']);
             }
             $this->service->update($id, $validatedData);
             return $this->returnJsonResponse('Record Updated Successfully');

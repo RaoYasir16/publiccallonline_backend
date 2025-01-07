@@ -47,7 +47,7 @@ class UserService extends BaseService
      */
     public function attemptLogin($data): mixed
     {
-        if (!Auth::attempt($data)) {
+        if ( ! Auth::attempt($data)) {
             throw new AuthenticationException('Login Failed, Email or Password is incorrect');
         }
 
@@ -69,7 +69,7 @@ class UserService extends BaseService
     {
         // Revoke old tokens
         $user->tokens()->delete();
-        if ($user->status != UserStatus::ACTIVE) {
+        if (UserStatus::ACTIVE !== $user->status) {
             throw new AuthenticationException('Your account has been disabled, Please contact support');
         }
 
@@ -133,7 +133,7 @@ class UserService extends BaseService
         // Fetch or create the user
         $user = $this->firstWhere(['email' => $resData['email']]);
 
-        if (!$user) {
+        if ( ! $user) {
             $user = $this->create([
                 'name' => implode('@', explode('@', $resData['email'], -1)),
                 'email' => $resData['email'],

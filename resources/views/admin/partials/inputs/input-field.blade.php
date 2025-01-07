@@ -17,7 +17,7 @@
 @if(isset($type) && $type == 'file' && isset($value) && $value != '')
     <!-- Display image -->
     <div class="py-2 d-flex justify-content-center">
-        <img loading="lazy" src="{{ asset(\Illuminate\Support\Facades\Storage::url($value)) }}" alt="Image" height="75px"/>
+        <img loading="lazy" src="{{ $value }}" alt="Image" height="75px"/>
     </div>
 @endif
 @if(isset($type) && $type === "date")

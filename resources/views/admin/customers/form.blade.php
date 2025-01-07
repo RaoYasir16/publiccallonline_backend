@@ -38,6 +38,15 @@
             'type' => 'password'
         ])
     </div>
+    <div class="col-12 col-md-6">
+        @include('admin.partials.inputs.input-field', [
+            'name' => 'profile_picture',
+            'value' => isset($item) ? $item->profile_picture_url : '',
+            'label' => 'Profile Picture (1:1 Square Image)',
+            'required' => !isset($item),
+            'type' => 'file'
+        ])
+    </div>
     <div class="col-12 text-center">
         <button type="submit" class="btn btn-primary me-sm-3 me-1">Submit</button>
         <button

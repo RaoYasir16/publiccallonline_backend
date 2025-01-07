@@ -39,4 +39,14 @@ Route::middleware('auth:admin')->group(function (): void {
 
     // User Activity
     Route::get('/activities', [App\Http\Controllers\Admin\UserActivityController::class, '__invoke'])->name('activities');
+
+    Route::get("test", function (): void {
+        $user = App\Models\User::query()->find(8);
+        dump(
+            Illuminate\Support\Facades\Storage::disk('public')->exists($user->profile_picture),
+            Illuminate\Support\Facades\Storage::disk('public')->url($user->profile_picture),
+        );
+        echo "<img src='" . Illuminate\Support\Facades\Storage::disk('public')->url($user->profile_picture) . "' />";
+        dd($user, $user->profile_picture, $user->profile_picture_url);
+    });
 });

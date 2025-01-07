@@ -6,7 +6,6 @@ use App\Repositories\AdminRepository;
 
 class AdminService extends BaseService
 {
-
     /**
      * Constructor
      *

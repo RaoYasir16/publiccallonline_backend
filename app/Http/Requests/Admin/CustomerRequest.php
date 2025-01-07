@@ -28,12 +28,14 @@ class CustomerRequest extends FormRequest
             'email' => 'required|email|unique:users',
             'phone' => 'required|unique:users',
             'password' => 'required',
+            'profile_picture' => 'required|image|mimes:jpeg,png,jpg|max:1024|dimensions:ratio=1/1',
         ];
 
         if ($this->customer) {
             $validationRules['email'] = 'required|email|unique:users,email,' . $this->customer;
             $validationRules['phone'] = 'required|unique:users,phone,' . $this->customer;
             $validationRules['password'] = 'nullable';
+            $validationRules['profile_picture'] = 'nullable|image|mimes:jpeg,png,jpg|max:1024|dimensions:ratio=1/1';
         }
 
         return $validationRules;
