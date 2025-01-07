@@ -2,23 +2,23 @@
 
 namespace Database\Seeders;
 
-use App\Services\UserService;
+use App\Services\AdminService;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
 class SuperAdminSeeder extends Seeder
 {
     /**
-     * @var UserService $service
+     * @var AdminService $service
      */
-    private UserService $service;
+    private AdminService $service;
 
     /**
      * Constructor
      *
-     * @param UserService $service
+     * @param AdminService $service
      */
-    public function __construct(UserService $service)
+    public function __construct(AdminService $service)
     {
         $this->service = $service;
     }
@@ -29,10 +29,10 @@ class SuperAdminSeeder extends Seeder
     public function run(): void
     {
         $this->service->updateOrCreate([
-            'email' => 'super@pco.com',
+            'email' => 'info@publiccallonline.com',
         ], [
             'name' => 'Super Admin',
-            'email' => 'super@pco.com',
+            'email' => 'info@publiccallonline.com',
             'password' => Hash::make("11223344"),
             'email_verified_at' => now(),
         ]);

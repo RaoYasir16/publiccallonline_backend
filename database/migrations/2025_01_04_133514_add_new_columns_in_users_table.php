@@ -14,6 +14,7 @@ return new class extends Migration {
             $table->string('phone')->after('email')->unique()->nullable();
             $table->enum('user_type', array_column(\App\Enums\User\UserTypeEnum::cases(), 'value'))->after('password');
             $table->enum('status', array_column(\App\Enums\User\UserStatus::cases(), 'value'))->after('user_type');
+            $table->string('profile_picture')->after('user_type')->default('default-image.png');
             $table->softDeletes();
         });
     }
@@ -24,7 +25,7 @@ return new class extends Migration {
     public function down(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->dropColumn(['user_type', 'user_type', 'deleted_at', 'status']);
+            $table->dropColumn(['user_type', 'user_type', 'deleted_at', 'status', 'profile_picture']);
         });
     }
 };

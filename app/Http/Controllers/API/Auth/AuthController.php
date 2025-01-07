@@ -86,7 +86,7 @@ class AuthController extends Controller
     {
         $validatedData = $request->validated();
         $validatedData['password'] = Hash::make($validatedData['password']);
-        $validatedData['user_type'] = UserTypeEnum::NORMAL_USER;
+        $validatedData['user_type'] = UserTypeEnum::CUSTOMER;
         $validatedData['status'] = UserStatus::ACTIVE;
         $this->service->create($validatedData);
         $data['token'] = $this->service->attemptLogin($request->validated());

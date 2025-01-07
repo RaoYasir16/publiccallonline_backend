@@ -1,0 +1,41 @@
+<?php
+
+namespace App\Http\Requests\Admin;
+
+use Illuminate\Contracts\Validation\ValidationRule;
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Facades\Auth;
+
+class CustomerRequest extends FormRequest
+{
+    /**
+     * Determine if the user is authorized to make this request.
+     */
+    public function authorize(): bool
+    {
+        return Auth::guard('admin')->check();
+    }
+
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array<string, ValidationRule|array|string>
+     */
+    public function rules(): array
+    {
+        $validationRules = [
+            'name' => 'required|string',
+            'email' => 'required|email|unique:users',
+            'phone' => 'required|unique:users',
+            'password' => 'required',
+        ];
+
+        if ($this->customer) {
+            $validationRules['email'] = 'required|email|unique:users,email,' . $this->customer;
+            $validationRules['phone'] = 'required|unique:users,phone,' . $this->customer;
+            $validationRules['password'] = 'nullable';
+        }
+
+        return $validationRules;
+    }
+}

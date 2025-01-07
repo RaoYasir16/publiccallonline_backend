@@ -39,17 +39,6 @@ class UserService extends BaseService
     }
 
     /**
-     * Get the count of users against given role
-     *
-     * @param string $role
-     * @return int
-     */
-    public function getCount(string $role): int
-    {
-        return $this->repository->getCount($role);
-    }
-
-    /**
      * Attempt Login for API authentication
      *
      * @param $data
@@ -144,12 +133,12 @@ class UserService extends BaseService
         // Fetch or create the user
         $user = $this->firstWhere(['email' => $resData['email']]);
 
-        if ( ! $user) {
+        if (!$user) {
             $user = $this->create([
                 'name' => implode('@', explode('@', $resData['email'], -1)),
                 'email' => $resData['email'],
                 'password' => Hash::make(Str::random(10)),
-                'user_type' => UserTypeEnum::NORMAL_USER,
+                'user_type' => UserTypeEnum::CUSTOMER,
                 'status' => UserStatus::ACTIVE,
             ]);
         }
