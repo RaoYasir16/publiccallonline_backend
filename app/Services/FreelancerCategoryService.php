@@ -2,16 +2,16 @@
 
 namespace App\Services;
 
-use App\Repositories\SystemSettingRepository;
+use App\Repositories\FreelancerCategoryRepository;
 
 class FreelancerCategoryService extends BaseService
 {
     /**
      * Constructor
      *
-     * @param SystemSettingRepository $baseRepository
+     * @param FreelancerCategoryRepository $baseRepository
      */
-    public function __construct(SystemSettingRepository $baseRepository)
+    public function __construct(FreelancerCategoryRepository $baseRepository)
     {
         parent::__construct($baseRepository);
     }

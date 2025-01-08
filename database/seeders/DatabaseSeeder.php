@@ -14,7 +14,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             //            SuperAdminSeeder::class,
-            //            SystemSettingSeeder::class
+                        SystemSettingSeeder::class,
             FreelancerCategorySeeder::class,
         ]);
     }
