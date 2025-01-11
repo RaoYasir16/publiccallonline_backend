@@ -59,7 +59,7 @@
                             <div class="col-md-6">
                                 @include('admin.partials.inputs.input-field', [
                                     'name' => "apple_service_file",
-                                    'value' => \Illuminate\Support\Facades\Storage::disk('public')->url($appleLoginConfig->service_file) ?? "XXXXX",
+                                    'value' => \Illuminate\Support\Facades\Storage::disk('public')->url($appleLoginConfig->service_file ?? "") ?? "XXXXX",
                                     'label' => "Service File",
                                     'type' => 'file',
                                     'isPicture' => false
