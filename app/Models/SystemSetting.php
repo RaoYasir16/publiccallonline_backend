@@ -35,6 +35,8 @@ class SystemSetting extends Model
             ->logOnlyDirty();
     }
 
+
+    // TODO::Remove this function
     /**
      * Get Profile Picture Url
      *

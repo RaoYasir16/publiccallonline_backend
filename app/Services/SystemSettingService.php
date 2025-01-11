@@ -92,13 +92,13 @@ class SystemSettingService extends BaseService
      *
      * @throws Exception
      */
-    public function updateContentSettings(): void
+    public function updateContentSettings(array $data): void
     {
         try {
             DB::beginTransaction();
             foreach (SystemSettingEnum::contentSettings() as $case) {
-                if ( ! empty($validatedData[$case->value])) {
-                    $this->updateOrCreate(['key' => $case], ['value' => $validatedData[$case->value]]);
+                if ( ! empty($data[$case->value])) {
+                    $this->updateOrCreate(['key' => $case], ['value' => $data[$case->value]]);
                 }
             }
             DB::commit();
