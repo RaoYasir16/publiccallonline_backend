@@ -36,25 +36,32 @@ function sendRequest(route, method, formData, eventTarget) {
 
 // Function to show a toast with the given message
 function showToast(message, type = 'success') {
-    var toastElement = document.createElement('div');
+    let toastElement = document.createElement('div');
     toastElement.classList.add('toast');
     toastElement.classList.add('show');
     toastElement.setAttribute('role', 'alert');
     toastElement.setAttribute('aria-live', 'assertive');
     toastElement.setAttribute('aria-atomic', 'true');
 
-    var toastBody = document.createElement('div');
+    let toastBody = document.createElement('div');
     toastBody.classList.add('toast-body');
     toastBody.textContent = message;
 
-    toastElement.appendChild(toastBody);
+    let toastHeader = document.createElement('div');
+    toastHeader.classList.add('toast-header');
+    toastHeader.textContent = type === 'error' ? 'Error' : 'Success';
 
     // Add custom class based on the type of toast
     if (type === 'error') {
         toastElement.classList.add('bg-danger', 'text-white'); // Red background for error
+        toastHeader.classList.add('bg-danger', 'text-white'); // Red background for error
     } else if (type === 'success') {
         toastElement.classList.add('bg-success', 'text-white'); // Green background for success
+        toastHeader.classList.add('bg-success', 'text-white'); // Green background for success
     }
+
+    toastElement.appendChild(toastHeader);
+    toastElement.appendChild(toastBody);
 
     document.getElementById('myToastContainer').appendChild(toastElement);
 

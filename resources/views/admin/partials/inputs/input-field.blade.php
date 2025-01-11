@@ -15,10 +15,18 @@
     autocomplete="new-password"
 />
 @if(isset($type) && $type == 'file' && isset($value) && $value != '')
-    <!-- Display image -->
-    <div class="py-2 d-flex justify-content-center">
-        <img loading="lazy" src="{{ $value }}" alt="Image" height="75px"/>
-    </div>
+    @if (isset($isPicture) && $isPicture)
+        <!-- Display image -->
+        <div class="py-2 d-flex justify-content-center">
+            <img loading="lazy" src="{{ $value }}" alt="Image" height="75px"/>
+        </div>
+    @else
+        <div class="d-flex justify-content-center my-2">
+            <a href="{{ $value }}" target="_blank" class="btn btn-primary btn-sm">
+                <i class="fas fa-eye"></i>
+            </a>
+        </div>
+    @endif
 @endif
 @if(isset($type) && $type === "date")
     <script type="text/javascript">

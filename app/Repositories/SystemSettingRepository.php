@@ -2,7 +2,6 @@
 
 namespace App\Repositories;
 
-use App\Models\FreelancerCategory;
 use App\Models\SystemSetting;
 
 class SystemSettingRepository extends BaseRepository

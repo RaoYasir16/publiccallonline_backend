@@ -38,9 +38,13 @@ class ConfigController extends Controller
         $dbConfigs = $this->service->all();
         $configs = [];
         foreach (SystemSettingEnum::cases() as $case) {
-            $value = $dbConfigs->where('key', $case)->first()?->value ?? $case->name;
+            $config = $dbConfigs->where('key', $case)->first();
             if (SystemSettingEnum::APPLE_LOGIN_CONFIG === $case || SystemSettingEnum::PLAY_STORE_CONFIG === $case || SystemSettingEnum::APP_STORE_CONFIG === $case) {
-                $value = json_decode($value);
+                $value = json_decode($config?->value);
+            } elseif (SystemSettingEnum::COMPANY_LOGO === $case) {
+                $value = $config?->company_logo_url;
+            } else {
+                $value = $config?->value ?? $case->name;
             }
             $configs[$case->value] = $value;
         }

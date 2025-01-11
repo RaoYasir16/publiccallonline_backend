@@ -8,7 +8,7 @@
                     document.write(new Date().getFullYear());
                 </script>
                 , Developed & Maintained By
-                <a href="https://sayg.bh" target="_blank" class="footer-link text-primary fw-medium">SayG</a>
+                <a href="#" target="_blank" class="footer-link text-primary fw-medium">Haroon Abid & Israr Ahmed</a>
             </div>
         </div>
     </div>

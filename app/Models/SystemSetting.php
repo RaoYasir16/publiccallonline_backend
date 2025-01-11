@@ -4,12 +4,16 @@ namespace App\Models;
 
 use App\Enums\SystemSettingEnum;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
 use Spatie\Activitylog\LogOptions;
 use Spatie\Activitylog\Traits\LogsActivity;
 
 class SystemSetting extends Model
 {
     use LogsActivity;
+
+    // Storage Directory
+    public const STORAGE_DIRECTORY = 'system-settings';
 
     /**
      * The attributes that are mass assignable.
@@ -29,6 +33,19 @@ class SystemSetting extends Model
         return LogOptions::defaults()
             ->logFillable()
             ->logOnlyDirty();
+    }
+
+    /**
+     * Get Profile Picture Url
+     *
+     * @return string
+     */
+    public function getCompanyLogoUrlAttribute(): string
+    {
+        if (Storage::disk('public')->exists($this->value)) {
+            return asset(Storage::disk('public')->url($this->value));
+        }
+        return asset('assets/admin/img/avatars/no-avatar.png');
     }
 
     /**

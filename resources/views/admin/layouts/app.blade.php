@@ -34,7 +34,8 @@
     <link rel="stylesheet" href="{{ asset('assets/admin/vendor/fonts/flag-icons.css') }}"/>
 
     <!-- Core CSS -->
-    <link rel="stylesheet" href="{{ asset('assets/admin/vendor/css/rtl/core.css') }}" class="template-customizer-core-css"/>
+    <link rel="stylesheet" href="{{ asset('assets/admin/vendor/css/rtl/core.css') }}"
+          class="template-customizer-core-css"/>
     <link rel="stylesheet" href="{{ asset('assets/admin/vendor/css/rtl/theme-default.css') }}"
           class="template-customizer-theme-css"/>
     <link rel="stylesheet" href="{{ asset('assets/admin/css/demo.css') }}"/>
@@ -137,6 +138,18 @@
 <script src="{{ asset('assets/admin/js/main.js') }}"></script>
 <script src="{{ asset('assets/admin/js/ajax-request-handler.js') }}"></script>
 <script src="{{ asset('assets/admin/vendor/libs/bootstrap-select/bootstrap-select.js') }}"></script>
+
+{{--Errors--}}
+<script>
+    @if($errors->any())
+        @foreach($errors->all() as $error)
+            showToast('{{ $error }}', 'error');
+        @endforeach
+    @endif
+    @if(session('success'))
+        showToast('{{ session('success') }}', 'success');
+    @endif
+</script>
 <!-- Page JS -->
 @stack('pageJs')
 

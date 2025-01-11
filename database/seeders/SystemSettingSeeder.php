@@ -37,6 +37,14 @@ class SystemSettingSeeder extends Seeder
                     'login_medium' => 'apple',
                     'status' => true,
                     'client_id' => 'XXXXXX',
+                    'team_id' => 'XXXXXX',
+                    'key' => 'XXXXXX',
+                    'service_file' => 'XXXXXX',
+                ]);
+            } elseif (SystemSettingEnum::GOOGLE_LOGIN_CONFIG === $case) {
+                $value = json_encode([
+                    'login_medium' => 'google',
+                    'status' => true,
                 ]);
             } elseif (SystemSettingEnum::MAINTENANCE_MODE === $case) {
                 $value = false;

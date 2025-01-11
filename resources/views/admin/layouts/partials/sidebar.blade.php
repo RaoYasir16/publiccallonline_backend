@@ -56,6 +56,12 @@
                 Customers
             </a>
         </li>
+        <li class="menu-item {{ request()->is('admin/freelancer-categories') ? 'active' : '' }}">
+            <a href="{{ route('admin.freelancer-categories.index') }}" class="menu-link">
+                <i class="menu-icon tf-icons ti ti-stack-2"></i>
+                Freelancer Categories
+            </a>
+        </li>
         <li class="menu-item {{ request()->is('admin/freelancers') ? 'active' : '' }}">
             <a href="{{ route('admin.freelancers.index') }}" class="menu-link">
                 <i class="menu-icon tf-icons ti ti-user-cog"></i>
@@ -67,18 +73,44 @@
         <li class="menu-header small text-uppercase">
             <span class="menu-header-text">System Management</span>
         </li>
-        <li class="menu-item {{ request()->is('admin/freelancer-categories') ? 'active' : '' }}">
-            <a href="{{ route('admin.freelancer-categories.index') }}" class="menu-link">
-                <i class="menu-icon tf-icons ti ti-stack-2"></i>
-                Freelancer Categories
-            </a>
-        </li>
-
         <li class="menu-item {{ request()->is('admin/activities') ? 'active' : '' }}">
             <a href="{{ route('admin.activities') }}" class="menu-link">
                 <i class="menu-icon tf-icons ti ti-clipboard-list"></i>
                 Activity Log
             </a>
+        </li>
+        <li class="menu-item {{ request()->is('admin/system-setting*') ? 'active open' : '' }}">
+            <a href="javascript:void(0);" class="menu-link menu-toggle">
+                <i class="menu-icon tf-icons ti ti-adjustments-cog"></i>
+                <div>System Configuration</div>
+            </a>
+            <ul class="menu-sub">
+                <li class="menu-item {{ request()->is('admin/system-setting/business') ? 'active' : '' }}">
+                    <a href="{{ route('admin.system-settings.business') }}" class="menu-link">
+                        <div>Business Settings</div>
+                    </a>
+                </li>
+                <li class="menu-item {{ request()->is('admin/system-setting/content') ? 'active' : '' }}">
+                    <a href="{{ route('admin.system-settings.content') }}" class="menu-link">
+                        <div>Content</div>
+                    </a>
+                </li>
+                <li class="menu-item {{ request()->is('admin/system-setting/apps') ? 'active' : '' }}">
+                    <a href="{{ route('admin.system-settings.apps') }}" class="menu-link">
+                        <div>Apps</div>
+                    </a>
+                </li>
+                <li class="menu-item {{ request()->is('admin/system-setting/social-login') ? 'active' : '' }}">
+                    <a href="{{ route('admin.system-settings.social-login') }}" class="menu-link">
+                        <div>Social Login</div>
+                    </a>
+                </li>
+                <li class="menu-item {{ request()->is('admin/system-setting/others') ? 'active' : '' }}">
+                    <a href="{{ route('admin.system-settings.others') }}" class="menu-link">
+                        <div>Other</div>
+                    </a>
+                </li>
+            </ul>
         </li>
     </ul>
 </aside>

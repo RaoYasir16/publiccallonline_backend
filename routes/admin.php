@@ -41,6 +41,19 @@ Route::middleware('auth:admin')->group(function (): void {
     // Freelancer Categories
     Route::resource('/freelancer-categories', App\Http\Controllers\Admin\FreelancerCategoryController::class);
 
+    Route::prefix('system-setting')->name('system-settings.')->group(function (): void {
+        Route::get('/business', [App\Http\Controllers\Admin\SystemSetting\BusinessSettingController::class, 'index'])->name('business');
+        Route::post('/business', [App\Http\Controllers\Admin\SystemSetting\BusinessSettingController::class, 'update']);
+        Route::get('/content', [App\Http\Controllers\Admin\SystemSetting\ContentSettingController::class, 'index'])->name('content');
+        Route::post('/content', [App\Http\Controllers\Admin\SystemSetting\ContentSettingController::class, 'update']);
+        Route::get('/apps', [App\Http\Controllers\Admin\SystemSetting\AppSettingController::class, 'index'])->name('apps');
+        Route::post('/apps', [App\Http\Controllers\Admin\SystemSetting\AppSettingController::class, 'update']);
+        Route::get('/social-login', [App\Http\Controllers\Admin\SystemSetting\SocialLoginSettingController::class, 'index'])->name('social-login');
+        Route::post('/social-login', [App\Http\Controllers\Admin\SystemSetting\SocialLoginSettingController::class, 'update']);
+        Route::get('/others', [App\Http\Controllers\Admin\SystemSetting\OtherSettingController::class, 'index'])->name('others');
+        Route::post('/others', [App\Http\Controllers\Admin\SystemSetting\OtherSettingController::class, 'update']);
+    });
+
 
     // User Activity
     Route::get('/activities', [App\Http\Controllers\Admin\UserActivityController::class, '__invoke'])->name('activities');
