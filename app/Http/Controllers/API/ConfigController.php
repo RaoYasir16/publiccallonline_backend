@@ -51,7 +51,7 @@ class ConfigController extends Controller
             $configs[$case->value] = $value;
         }
         return $this->returnJsonResponse(
-            data: ['data' => $configs]
+            data:  $configs
         );
     }
 }
