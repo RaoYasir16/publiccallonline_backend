@@ -37,7 +37,8 @@ class User extends Authenticatable implements MustVerifyEmail
         'password',
         'user_type',
         'status',
-        'profile_picture'
+        'profile_picture',
+        'fcm_token'
     ];
 
     /**
