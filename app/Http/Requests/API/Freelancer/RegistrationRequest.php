@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests\API\Freelancer;
 
+use App\Enums\Freelancer\RequestStatusEnum;
+use App\Enums\User\UserTypeEnum;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
@@ -13,7 +15,22 @@ class RegistrationRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return Auth::check();
+        $user = Auth::user();
+
+        return ! (
+            ! $user ||
+            UserTypeEnum::FREELANCER === $user->user_type ||
+            $user->freelancerRegistrationRequests()
+                ->whereIn('status', [
+                    RequestStatusEnum::PENDING->value,
+                    RequestStatusEnum::NEEDS_MORE_DATA->value,
+                ])
+                ->exists()
+        )
+
+
+
+        ;
     }
 
     /**

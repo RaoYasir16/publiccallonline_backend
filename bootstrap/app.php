@@ -56,10 +56,16 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $exceptions->render(function (Exception $e, Request $request) {
             if ($request->is('api/*')) {
+                $status = 500;
+                $message = $e->getMessage();
+                if ("This action is unauthorized." === $e->getMessage()) {
+                    $status = 403;
+                    $message = 'Your are not allowed to access this or perform this action';
+                }
                 return response()->json([
                     'success' => false,
-                    'errors' => [$e->getMessage()],
-                ], 500);
+                    'errors' => [$message],
+                ], $status);
             }
         });
     })->create();

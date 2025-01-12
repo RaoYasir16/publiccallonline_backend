@@ -6,6 +6,7 @@ use App\Enums\User\UserStatus;
 use App\Enums\User\UserTypeEnum;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -52,16 +53,6 @@ class User extends Authenticatable implements MustVerifyEmail
     ];
 
     /**
-     * Log Activity
-     */
-    public function getActivitylogOptions(): LogOptions
-    {
-        return LogOptions::defaults()
-            ->logFillable()
-            ->logOnlyDirty();
-    }
-
-    /**
      * Get Profile Picture Url
      *
      * @return string
@@ -72,6 +63,26 @@ class User extends Authenticatable implements MustVerifyEmail
             return asset(Storage::disk('public')->url($this->profile_picture));
         }
         return asset('assets/admin/img/avatars/no-avatar.png');
+    }
+
+    /**
+     * A user has many freelancer requests.
+     *
+     * @return HasMany
+     */
+    public function freelancerRegistrationRequests(): HasMany
+    {
+        return $this->hasMany(FreelancerRequest::class);
+    }
+
+    /**
+     * Log Activity
+     */
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->logFillable()
+            ->logOnlyDirty();
     }
 
     /**
