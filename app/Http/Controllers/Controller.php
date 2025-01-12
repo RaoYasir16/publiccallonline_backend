@@ -15,8 +15,7 @@ abstract class Controller
         string $message = 'Request Processed Successfully',
         mixed  $data = [],
         bool   $onlyData = false
-    ): JsonResponse
-    {
+    ): JsonResponse {
         if ($onlyData) {
             return response()->json($data, 200);
         }
