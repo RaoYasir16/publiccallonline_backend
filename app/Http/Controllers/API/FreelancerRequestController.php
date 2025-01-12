@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\API\Freelancer\UpdateRequest;
+use App\Http\Requests\API\Freelancer\RegistrationRequest;
 use App\Services\FreelancerRequestService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -28,10 +28,10 @@ class FreelancerRequestController extends Controller
     /**
      * Freelancer Request
      *
-     * @param UpdateRequest $request
+     * @param RegistrationRequest $request
      * @return JsonResponse
      */
-    public function index(UpdateRequest $request): JsonResponse
+    public function index(RegistrationRequest $request): JsonResponse
     {
         $this->service->createRequest($request->validated(), Auth::id());
 

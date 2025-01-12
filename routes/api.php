@@ -20,7 +20,7 @@ Route::middleware('auth:sanctum')->group(function (): void {
     // Freelancer
     Route::prefix('freelancers')->group(function (): void {
         // Freelancer Request
-        Route::post('/request', [App\Http\Controllers\API\FreelancerRequestController::class, 'index']);
+        Route::post('/register', [App\Http\Controllers\API\FreelancerRequestController::class, 'index']);
         // Freelancer Categories
         Route::get('/categories', [App\Http\Controllers\API\FreelancerCategoryController::class, 'index']);
 
