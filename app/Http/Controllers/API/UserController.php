@@ -21,7 +21,7 @@ class UserController extends Controller
     public function user(Request $request)
     {
         return $this->returnJsonResponse(
-            data: $this->transformModel($request->user(), new UserTransformer())
+            data: $this->transformModel($request->user(), new UserTransformer())['data']
         );
     }
 }

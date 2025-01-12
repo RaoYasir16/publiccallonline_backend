@@ -35,10 +35,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $exceptions->render(function (ValidationException $e, Request $request) {
             if ($request->is('api/*')) {
-
-                $errors = array_map(function ($ers) {
-                    return $ers[0];
-                }, $e->errors());
+                $errors = array_map(fn ($ers) => $ers[0], $e->errors());
                 return response()->json([
                     'success' => false,
                     'errors' => $errors,
