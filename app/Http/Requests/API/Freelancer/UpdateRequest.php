@@ -25,7 +25,7 @@ class UpdateRequest extends FormRequest
     {
         return [
             'about' => 'required|string',
-            'category' => 'required',
+            'category_id' => 'required|exists:freelancer_categories',
             'per_hour_charges' => 'required|integer'
         ];
     }
