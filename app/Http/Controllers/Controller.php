@@ -13,8 +13,13 @@ abstract class Controller
      */
     public function returnJsonResponse(
         string $message = 'Request Processed Successfully',
-        mixed  $data = []
-    ): JsonResponse {
+        mixed  $data = [],
+        bool   $onlyData = false
+    ): JsonResponse
+    {
+        if ($onlyData) {
+            return response()->json($data, 200);
+        }
         return response()->json(array_merge([
             'success' => true,
             'message' => $message,

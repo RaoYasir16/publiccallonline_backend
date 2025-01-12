@@ -35,7 +35,8 @@ class FreelancerCategoryController extends Controller
     public function index(): JsonResponse
     {
         return $this->returnJsonResponse(
-            data: $this->transformCollection($this->service->all(), new FreelancerCategoryTransformer())
+            data: $this->transformCollection($this->service->all(), new FreelancerCategoryTransformer())['data'] ?? [],
+            onlyData: true
         );
     }
 }
