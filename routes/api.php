@@ -14,7 +14,8 @@ Route::prefix('auth')->group(function (): void {
 });
 Route::middleware('auth:sanctum')->group(function (): void {
     // Users Routs
-    Route::get('/user', [App\Http\Controllers\API\UserController::class, 'user']);
+    Route::get('/user', [App\Http\Controllers\API\UserController::class, 'show']);
+    Route::post('/update-profile', [App\Http\Controllers\API\UserController::class, 'update']);
 
     // Freelancer Categories
     Route::get('/freelancer-categories', [App\Http\Controllers\API\FreelancerCategoryController::class, 'index']);
