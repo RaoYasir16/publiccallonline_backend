@@ -41,8 +41,11 @@ class ConfigController extends Controller
             $config = $dbConfigs->where('key', $case)->first();
             if (SystemSettingEnum::APPLE_LOGIN_CONFIG === $case || SystemSettingEnum::PLAY_STORE_CONFIG === $case || SystemSettingEnum::APP_STORE_CONFIG === $case) {
                 $value = json_decode($config?->value);
+                $value->min_version = (double)$value->min_version;
             } elseif (SystemSettingEnum::COMPANY_LOGO === $case) {
                 $value = $config?->company_logo_url;
+            } elseif (SystemSettingEnum::MAINTENANCE_MODE === $case) {
+                $value = (bool)$config?->value;
             } else {
                 $value = $config?->value ?? $case->name;
             }
