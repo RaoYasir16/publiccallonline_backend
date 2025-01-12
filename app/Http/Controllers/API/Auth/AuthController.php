@@ -46,7 +46,7 @@ class AuthController extends Controller
         $data['token'] = $this->service->attemptLogin($request->validated());
         return $this->returnJsonResponse(
             "Login successful",
-            ['data' => $data]
+            $data
         );
     }
 
@@ -60,7 +60,7 @@ class AuthController extends Controller
     public function socialLogin(SocialLoginRequest $request): JsonResponse
     {
         $responseData['token'] = $this->service->socialLogin($request->validated());
-        return $this->returnJsonResponse('Login successful', ['data' => $responseData]);
+        return $this->returnJsonResponse('Login successful', $responseData);
     }
 
     /**
@@ -92,7 +92,7 @@ class AuthController extends Controller
         $data['token'] = $this->service->attemptLogin($request->validated());
         return $this->returnJsonResponse(
             "Registered successful",
-            ['data' => $data]
+            $data
         );
     }
 }
