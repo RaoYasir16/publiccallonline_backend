@@ -41,7 +41,7 @@ class UserController extends Controller
     }
 
     /**
-     * Update User
+     * Update User Profile
      *
      * @param UpdateRequest $request
      * @return JsonResponse

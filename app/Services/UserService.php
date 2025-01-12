@@ -49,7 +49,7 @@ class UserService extends BaseService
      */
     public function attemptLogin($data): mixed
     {
-        if (!Auth::attempt($data)) {
+        if ( ! Auth::attempt($data)) {
             throw new AuthenticationException('Login Failed, Email or Password is incorrect');
         }
 
@@ -135,7 +135,7 @@ class UserService extends BaseService
         // Fetch or create the user
         $user = $this->firstWhere(['email' => $resData['email']]);
 
-        if (!$user) {
+        if ( ! $user) {
             $user = $this->create([
                 'name' => implode('@', explode('@', $resData['email'], -1)),
                 'email' => $resData['email'],
@@ -169,7 +169,7 @@ class UserService extends BaseService
         if (empty($data['fcm_token'])) {
             unset($data['fcm_token']);
         }
-        if (!empty($data['profile_picture'])) {
+        if ( ! empty($data['profile_picture'])) {
             // TODO::Remove old image
             $data['profile_picture'] = Storage::disk('public')->put(User::PROFILE_PICTURE_STORAGE_DIRECTORY, $data['profile_picture']);
         } else {
