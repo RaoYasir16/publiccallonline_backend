@@ -62,7 +62,6 @@ class PasswordResetController extends Controller
     {
         $this->userService->resetPassword($request->validated());
 
-
         return $this->returnJsonResponse("Password reset successfully.");
     }
 }
