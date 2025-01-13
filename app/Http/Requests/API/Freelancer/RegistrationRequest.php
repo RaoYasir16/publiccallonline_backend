@@ -20,7 +20,7 @@ class RegistrationRequest extends FormRequest
         return ! (
             ! $user ||
             UserTypeEnum::FREELANCER === $user->user_type ||
-            $user->freelancerRegistrationRequests()
+            $user->freelancerRegistrationRequest()
                 ->whereIn('status', [
                     RequestStatusEnum::PENDING->value,
                     RequestStatusEnum::NEEDS_MORE_DATA->value,

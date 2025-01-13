@@ -15,9 +15,9 @@ trait TransformData
      * @param $transformer
      * @return array|null
      */
-    private function transformModel(Model $model, $transformer): ?array
+    private function transformModel(Model $model, $transformer, $include = []): ?array
     {
-        return Fractal::create()->item($model)->transformWith($transformer)->toArray();
+        return Fractal::create()->item($model)->transformWith($transformer)->parseIncludes($include)->toArray();
     }
 
     /**

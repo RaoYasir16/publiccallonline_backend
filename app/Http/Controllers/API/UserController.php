@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\API;
 
+use App\Enums\User\UserTypeEnum;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\API\User\UpdateRequest;
 use App\Services\UserService;
@@ -35,8 +36,15 @@ class UserController extends Controller
      */
     public function show(Request $request): JsonResponse
     {
+        $user = $request->user();
+        $include = [];
+        if ($user->user_type === UserTypeEnum::CUSTOMER) {
+            $include = ['freelancerRegistrationRequest'];
+            $user->load('freelancerRegistrationRequest');
+        }
+
         return $this->returnJsonResponse(
-            data: $this->transformModel($request->user(), new UserTransformer())['data']
+            data: $this->transformModel($user, new UserTransformer(), $include)['data']
         );
     }
 

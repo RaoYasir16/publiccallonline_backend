@@ -32,5 +32,6 @@ class FreelancerRequestService extends BaseService
             'data' => $data
         ];
         $this->create($payload);
+        // TODO::Generate Notification
     }
 }
