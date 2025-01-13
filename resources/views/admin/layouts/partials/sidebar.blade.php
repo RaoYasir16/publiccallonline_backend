@@ -46,14 +46,21 @@
                 <div>Dashboard</div>
             </a>
         </li>
-        <!-- Art Gallery Management -->
+
+        {{--  Freelancer Management  --}}
         <li class="menu-header small text-uppercase">
-            <span class="menu-header-text">Users Management</span>
+            <span class="menu-header-text">Freelancers Management</span>
         </li>
-        <li class="menu-item {{ request()->is('admin/customers') ? 'active' : '' }}">
-            <a href="{{ route('admin.customers.index') }}" class="menu-link">
-                <i class="menu-icon tf-icons ti ti-user-heart"></i>
-                Customers
+        <li class="menu-item {{ request()->is('admin/freelancer-requests') ? 'active' : '' }}">
+            <a href="{{ route('admin.freelancer-requests.index') }}" class="menu-link">
+                <i class="menu-icon tf-icons ti ti-users-plus"></i>
+                Freelancer Requests
+            </a>
+        </li>
+        <li class="menu-item {{ request()->is('admin/freelancers') ? 'active' : '' }}">
+            <a href="{{ route('admin.freelancers.index') }}" class="menu-link">
+                <i class="menu-icon tf-icons ti ti-user-cog"></i>
+                Freelancers
             </a>
         </li>
         <li class="menu-item {{ request()->is('admin/freelancer-categories') ? 'active' : '' }}">
@@ -62,10 +69,15 @@
                 Freelancer Categories
             </a>
         </li>
-        <li class="menu-item {{ request()->is('admin/freelancers') ? 'active' : '' }}">
-            <a href="{{ route('admin.freelancers.index') }}" class="menu-link">
-                <i class="menu-icon tf-icons ti ti-user-cog"></i>
-                Freelancers
+
+        <!-- Users Management -->
+        <li class="menu-header small text-uppercase">
+            <span class="menu-header-text">Users Management</span>
+        </li>
+        <li class="menu-item {{ request()->is('admin/customers') ? 'active' : '' }}">
+            <a href="{{ route('admin.customers.index') }}" class="menu-link">
+                <i class="menu-icon tf-icons ti ti-user-heart"></i>
+                Customers
             </a>
         </li>
 

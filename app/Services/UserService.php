@@ -6,6 +6,7 @@ use App\Enums\SystemSettingEnum;
 use App\Enums\User\UserStatus;
 use App\Enums\User\UserTypeEnum;
 use App\Models\User;
+use App\Notifications\ResetPasswordOTP;
 use App\Repositories\UserRepository;
 use Exception;
 use Firebase\JWT\JWT;
@@ -15,11 +16,14 @@ use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
+use Nette\Schema\ValidationException;
 
 class UserService extends BaseService
 {
@@ -176,5 +180,64 @@ class UserService extends BaseService
             unset($data['profile_picture']);
         }
         return $this->update($userId, $data);
+    }
+
+    /**
+     * Generate Otp and Send it to user
+     *
+     * @param array $data
+     * @return void
+     */
+    public function forgotPassword(array $data): void
+    {
+        $user = $this->firstWhere(['email' => $data['email']]);
+        $token = ('local' === config('app.env')) ? 123456 : rand(100000, 999999);
+
+        DB::table('password_reset_tokens')->updateOrInsert(['email' => $data['email']], [
+            'token' => $token,
+            'created_at' => now(),
+        ]);
+
+        Notification::send($user, new ResetPasswordOTP($token));
+    }
+
+    /**
+     * Verify OTP
+     *
+     * @param array $data
+     * @return void
+     */
+    public function verifyToken(array $data): void
+    {
+        if ( ! DB::table('password_reset_tokens')
+            ->where('token', $data['token'])
+            ->where('email', $data['email'])->exists()) {
+            throw new ValidationException('Invalid OTP, Please try again.');
+        }
+    }
+
+    /**
+     * Validate OTP and Reset Password
+     *
+     * @param array $data
+     * @return void
+     * @throws Exception
+     */
+    public function resetPassword(array $data): void
+    {
+        if ( ! DB::table('password_reset_tokens')
+            ->where('token', $data['token'])
+            ->where('email', $data['email'])->exists()) {
+            throw new ValidationException('OTP mismatch, Please try again.');
+        }
+        try {
+            DB::beginTransaction();
+            $this->updateWhere(['email' => $data['email']], ['password' => Hash::make($data['password'])]);
+            DB::table('password_reset_tokens')->where('email', $data['email'])->delete();
+            DB::commit();
+        } catch (Exception $e) {
+            DB::rollBack();
+            throw $e;
+        }
     }
 }

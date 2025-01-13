@@ -17,8 +17,8 @@ class RegistrationRequest extends FormRequest
     {
         $user = Auth::user();
 
-        return !(
-            !$user ||
+        return ! (
+            ! $user ||
             UserTypeEnum::FREELANCER === $user->user_type ||
             $user->freelancerRegistrationRequest()
                 ->whereIn('status', [

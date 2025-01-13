@@ -2,9 +2,7 @@
 
 namespace App\Transformers\API;
 
-use App\Enums\User\UserTypeEnum;
 use Illuminate\Database\Eloquent\Model;
-use League\Fractal\Resource\Item;
 use League\Fractal\TransformerAbstract;
 
 class UserTransformer extends TransformerAbstract

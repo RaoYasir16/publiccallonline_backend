@@ -38,7 +38,7 @@ class UserController extends Controller
     {
         $user = $request->user();
         $include = [];
-        if ($user->user_type === UserTypeEnum::CUSTOMER) {
+        if (UserTypeEnum::CUSTOMER === $user->user_type) {
             $include = ['freelancerRegistrationRequest'];
             $user->load('freelancerRegistrationRequest');
         }

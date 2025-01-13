@@ -36,10 +36,12 @@ Route::middleware('auth:admin')->group(function (): void {
 
     // Users
     Route::resource('/customers', App\Http\Controllers\Admin\CustomerController::class);
-    Route::resource('/freelancers', App\Http\Controllers\Admin\FreelancerController::class);
 
-    // Freelancer Categories
+    // Freelancers
     Route::resource('/freelancer-categories', App\Http\Controllers\Admin\FreelancerCategoryController::class);
+    Route::resource('/freelancers', App\Http\Controllers\Admin\FreelancerController::class);
+    //    Route::resource('/freelancer-requests', App\Http\Controllers\Admin\FreelancerRequestController::class);
+
 
     Route::prefix('system-setting')->name('system-settings.')->group(function (): void {
         Route::get('/business', [App\Http\Controllers\Admin\SystemSetting\BusinessSettingController::class, 'index'])->name('business');

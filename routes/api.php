@@ -7,10 +7,16 @@ Route::get('config', [App\Http\Controllers\API\ConfigController::class, 'index']
 
 // Authentication APIs
 Route::prefix('auth')->group(function (): void {
+    // Login and Register
     Route::post('register', [App\Http\Controllers\API\Auth\AuthController::class, 'register']);
     Route::post('login', [App\Http\Controllers\API\Auth\AuthController::class, 'login']);
     Route::post('social-login', [App\Http\Controllers\API\Auth\AuthController::class, 'socialLogin']);
+    // Logout
     Route::post('logout', [App\Http\Controllers\API\Auth\AuthController::class, 'logout'])->middleware('auth:sanctum');
+    // Reset Password
+    Route::post('forgot-password', [App\Http\Controllers\API\Auth\PasswordResetController::class, 'forgotPassword']);
+    Route::post('verify-token', [App\Http\Controllers\API\Auth\PasswordResetController::class, 'verifyToken']);
+    Route::put('reset-password', [App\Http\Controllers\API\Auth\PasswordResetController::class, 'resetPassword']);
 });
 Route::middleware('auth:sanctum')->group(function (): void {
     // Users Routs
