@@ -2,21 +2,13 @@
 
 namespace App\Transformers\API;
 
+use App\Enums\User\UserTypeEnum;
 use Illuminate\Database\Eloquent\Model;
 use League\Fractal\Resource\Item;
 use League\Fractal\TransformerAbstract;
 
 class UserTransformer extends TransformerAbstract
 {
-    /**
-     * List of resources to automatically include
-     *
-     * @var array
-     */
-    protected array $availableIncludes = [
-        'freelancerRegistrationRequest'
-    ];
-
     /**
      * A Fractal transformer.
      *
@@ -25,7 +17,7 @@ class UserTransformer extends TransformerAbstract
      */
     public function transform(Model $model): array
     {
-        return [
+        $data = [
             'id' => (int)$model->id,
             'name' => (string)$model->name,
             'phone' => (string)$model->phone,
@@ -34,20 +26,12 @@ class UserTransformer extends TransformerAbstract
             'image' => (string)$model->profile_picture_url,
             'fcm_token' => (string)$model->fcm_token
         ];
-    }
-
-    /**
-     * Include Freelancer Registration Request
-     *
-     * @param Model $model
-     * @return Item|null
-     */
-    public function includeFreelancerRegistrationRequest(Model $model): ?Item
-    {
-        if ($model->relationLoaded('freelancerRegistrationRequest') && $model->freelancerRegistrationRequest) {
-            return $this->item($model->freelancerRegistrationRequest, new FreelancerRequestTransformer(), 'req');
+        if (($model->user_type == UserTypeEnum::CUSTOMER) && $model->relationLoaded('freelancerRegistrationRequest')) {
+            $freelancerRequest = $model->freelancerRegistrationRequest;
+            $data['about'] = $freelancerRequest->data['about'] ?? null;
+            $data['category'] = $freelancerRequest->data['category'] ?? null;
+            $data['freelancer_request_status'] = $freelancerRequest->status->value;
         }
-
-        return null;
+        return $data;
     }
 }

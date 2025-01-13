@@ -17,8 +17,8 @@ class RegistrationRequest extends FormRequest
     {
         $user = Auth::user();
 
-        return ! (
-            ! $user ||
+        return !(
+            !$user ||
             UserTypeEnum::FREELANCER === $user->user_type ||
             $user->freelancerRegistrationRequest()
                 ->whereIn('status', [
@@ -26,11 +26,7 @@ class RegistrationRequest extends FormRequest
                     RequestStatusEnum::NEEDS_MORE_DATA->value,
                 ])
                 ->exists()
-        )
-
-
-
-        ;
+        );
     }
 
     /**
@@ -43,7 +39,6 @@ class RegistrationRequest extends FormRequest
         return [
             'about' => 'required|string',
             'category_id' => 'required|exists:freelancer_categories,id',
-            'per_hour_charges' => 'required|integer'
         ];
     }
 }
