@@ -24,12 +24,13 @@ class UserTransformer extends TransformerAbstract
             'email' => (string)$model->email,
             'user_type' => (string)$model->user_type->value,
             'image' => (string)$model->profile_picture_url,
-            'fcm_token' => (string)$model->fcm_token
+            'fcm_token' => (string)$model->fcm_token,
+            'freelancer_request_status' => '',
         ];
-        if (($model->user_type == UserTypeEnum::CUSTOMER) && $model->relationLoaded('freelancerRegistrationRequest')) {
+        if ($model->freelancerRegistrationRequest) {
             $freelancerRequest = $model->freelancerRegistrationRequest;
             $data['about'] = $freelancerRequest->data['about'] ?? null;
-            $data['category'] = $freelancerRequest->data['category'] ?? null;
+            $data['category_id'] = $freelancerRequest->data['category_id'] ?? null;
             $data['freelancer_request_status'] = $freelancerRequest->status->value;
         }
         return $data;
