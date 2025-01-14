@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\Freelancer\RequestStatusEnum;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Spatie\Activitylog\LogOptions;
 use Spatie\Activitylog\Traits\LogsActivity;
 
@@ -24,6 +25,15 @@ class FreelancerRequest extends Model
     ];
 
     /**
+     * The accessors to append to the model's array form.
+     *
+     * @var array
+     */
+    protected $appends = [
+        'category'
+    ];
+
+    /**
      * Log Activity
      */
     public function getActivitylogOptions(): LogOptions
@@ -31,6 +41,27 @@ class FreelancerRequest extends Model
         return LogOptions::defaults()
             ->logFillable()
             ->logOnlyDirty();
+    }
+
+    /**
+     * Relation with User
+     *
+     * @return BelongsTo
+     */
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    /**
+     * Accessor to fetch the related FreelancerCategory.
+     *
+     * @return FreelancerCategory|null
+     */
+    public function getCategoryAttribute(): ?FreelancerCategory
+    {
+        $categoryId = $this->data['category_id'] ?? null;
+        return $categoryId ? FreelancerCategory::find($categoryId) : null;
     }
 
     /**

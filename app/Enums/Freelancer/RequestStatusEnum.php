@@ -17,10 +17,25 @@ enum RequestStatusEnum: string
     public function label(): string
     {
         return match ($this) {
-            self::PENDING => "Active",
+            self::PENDING => "Pending",
             self::NEEDS_MORE_DATA => "Needs More Data",
             self::APPROVED => "Approved",
             self::REJECTED => "Rejected",
+        };
+    }
+
+    /**
+     * Color for label
+     *
+     * @return string
+     */
+    public function color(): string
+    {
+        return match ($this) {
+            self::PENDING => 'bg-warning',
+            self::NEEDS_MORE_DATA => 'bg-primary',
+            self::APPROVED => 'bg-success',
+            self::REJECTED => 'bg-danger',
         };
     }
 }
