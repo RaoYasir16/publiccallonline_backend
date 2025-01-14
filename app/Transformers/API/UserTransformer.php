@@ -24,6 +24,8 @@ class UserTransformer extends TransformerAbstract
             'image' => (string)$model->profile_picture_url,
             'fcm_token' => (string)$model->fcm_token,
             'freelancer_request_status' => '',
+            'about' => '',
+            'category_id' => ''
         ];
         if ($model->freelancerRegistrationRequest) {
             $freelancerRequest = $model->freelancerRegistrationRequest;
