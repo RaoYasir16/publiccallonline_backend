@@ -25,7 +25,7 @@ class UserTransformer extends TransformerAbstract
             'fcm_token' => (string)$model->fcm_token,
             'freelancer_request_status' => '',
             'about' => '',
-            'category_id' => ''
+            'category_id' => -1
         ];
         if ($model->freelancerRegistrationRequest) {
             $freelancerRequest = $model->freelancerRegistrationRequest;
