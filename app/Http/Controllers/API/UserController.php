@@ -10,6 +10,7 @@ use App\Trait\TransformData;
 use App\Transformers\API\UserTransformer;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class UserController extends Controller
 {
@@ -56,8 +57,7 @@ class UserController extends Controller
      */
     public function update(UpdateRequest $request): JsonResponse
     {
-        return $this->returnJsonResponse(
-            data: $this->transformModel($this->service->updateUser($request->validated(), $request->user()->id), new UserTransformer())['data']
-        );
+        $this->service->updateUser($request->validated(), Auth::id());
+        return $this->returnJsonResponse("Profile Updated Successfully");
     }
 }
