@@ -86,6 +86,16 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
     /**
+     * Relation with User Location
+     *
+     * @return HasOne
+     */
+    public function location(): HasOne
+    {
+        return $this->hasOne(UserLocation::class);
+    }
+
+    /**
      * Get the attributes that should be cast.
      *
      * @return array<string, string>

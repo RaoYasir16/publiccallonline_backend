@@ -23,6 +23,9 @@ Route::middleware('auth:sanctum')->group(function (): void {
     Route::get('/user', [App\Http\Controllers\API\UserController::class, 'show']);
     Route::post('/update-profile', [App\Http\Controllers\API\UserController::class, 'update']);
 
+    // Update Location
+    Route::post('/update-location', [App\Http\Controllers\API\UserLocationController::class, 'update']);
+
     // Freelancer
     Route::prefix('freelancers')->group(function (): void {
         // Freelancer Request
