@@ -74,7 +74,8 @@ class UserService extends BaseService
     public function generateAuthToken(Model $user): string
     {
         // Revoke old tokens
-        $user->tokens()->delete();
+//        $user->tokens()->delete();
+
         if (UserStatus::ACTIVE !== $user->status) {
             throw new AuthenticationException('Your account has been disabled, Please contact support');
         }

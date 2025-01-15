@@ -27,7 +27,7 @@ class UpdateRequest extends FormRequest
             'name' => 'nullable|string',
             'email' => 'nullable|email|unique:users,email,' . $userId,
             'phone' => 'nullable|string|unique:users,phone,' . $userId,
-            'image' => 'nullable|image|mimes:jpeg,png,jpg|max:1024|dimensions:ratio=1/1',
+            'image' => 'required|image|mimes:jpeg,png,jpg|max:1024|dimensions:ratio=1/1',
             'fcm_token' => 'nullable'
         ];
     }
