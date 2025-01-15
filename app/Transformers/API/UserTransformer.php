@@ -25,14 +25,29 @@ class UserTransformer extends TransformerAbstract
             'fcm_token' => (string)$model->fcm_token,
             'freelancer_request_status' => '',
             'about' => '',
-            'category_id' => -1
+            'category_id' => -1,
         ];
-        if ($model->freelancerRegistrationRequest) {
+
+        if ($model->relationLoaded('freelancerRegistrationRequest')) {
             $freelancerRequest = $model->freelancerRegistrationRequest;
-            $data['about'] = $freelancerRequest->data['about'] ?? null;
-            $data['category_id'] = $freelancerRequest->data['category_id'] ?? null;
-            $data['freelancer_request_status'] = $freelancerRequest->status->value;
+            if ($freelancerRequest) {
+                $data['about'] = $freelancerRequest->data['about'] ?? null;
+                $data['category_id'] = $freelancerRequest->data['category_id'] ?? null;
+                $data['freelancer_request_status'] = $freelancerRequest->status->value;
+            }
         }
+
+        if ($model->relationLoaded('location')) {
+            $location = $model->location;
+            if ($location) {
+                $data['location'] = [
+                    'longitude' => $location->longitude,
+                    'latitude' => $location->latitude,
+                ];
+            }
+        }
+
         return $data;
     }
+
 }

@@ -1,0 +1,45 @@
+<?php
+
+namespace App\Http\Controllers\API;
+
+use App\Enums\User\UserStatus;
+use App\Enums\User\UserTypeEnum;
+use App\Http\Controllers\Controller;
+use App\Services\UserService;
+use App\Trait\TransformData;
+use App\Transformers\API\UserTransformer;
+use Illuminate\Http\JsonResponse;
+
+class FreelancerController extends Controller
+{
+    use TransformData;
+
+    /**
+     * @var UserService $service
+     */
+    private UserService $service;
+
+    /**
+     * @param UserService $service
+     */
+    public function __construct(UserService $service)
+    {
+        $this->service = $service;
+    }
+
+    /**
+     * Freelancers List
+     *
+     * @return JsonResponse
+     */
+    public function index(): JsonResponse
+    {
+        return $this->returnJsonResponse(
+            data: $this->transformCollection($this->service->allWhere([
+                ['user_type', '=', UserTypeEnum::FREELANCER->value],
+                ['status', '=', UserStatus::ACTIVE->value]
+            ], ['freelancerRegistrationRequest', 'location']), new UserTransformer())['data'],
+            onlyData: true
+        );
+    }
+}
