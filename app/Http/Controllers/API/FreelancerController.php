@@ -38,7 +38,7 @@ class FreelancerController extends Controller
             data: $this->transformCollection($this->service->allWhere([
                 ['user_type', '=', UserTypeEnum::FREELANCER->value],
                 ['status', '=', UserStatus::ACTIVE->value]
-            ], ['freelancerRegistrationRequest', 'location']), new UserTransformer())['data'],
+            ], ['freelancerRegistrationRequest', 'location', 'freelancerDetail']), new UserTransformer())['data'],
             onlyData: true
         );
     }

@@ -96,6 +96,16 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
     /**
+     * Relation with Freelancer Detail
+     *
+     * @return HasOne
+     */
+    public function freelancerDetail(): HasOne
+    {
+        return $this->hasOne(FreelancerDetail::class);
+    }
+
+    /**
      * Get the attributes that should be cast.
      *
      * @return array<string, string>

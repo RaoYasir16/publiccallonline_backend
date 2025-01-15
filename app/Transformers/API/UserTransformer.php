@@ -2,6 +2,7 @@
 
 namespace App\Transformers\API;
 
+use App\Enums\Freelancer\RequestStatusEnum;
 use Illuminate\Database\Eloquent\Model;
 use League\Fractal\TransformerAbstract;
 
@@ -44,6 +45,15 @@ class UserTransformer extends TransformerAbstract
                     'longitude' => $location->longitude,
                     'latitude' => $location->latitude,
                 ];
+            }
+        }
+
+        if ($model->relationLoaded('freelancerDetail')) {
+            $freelancerDetail = $model->freelancerDetail;
+            if ($freelancerDetail) {
+                $data['about'] = $freelancerDetail->about;
+                $data['category_id'] = $freelancerDetail->category_id;
+                $data['freelancer_request_status'] = RequestStatusEnum::APPROVED->value;
             }
         }
 
