@@ -7,6 +7,7 @@ use App\Enums\User\UserTypeEnum;
 use App\Http\Controllers\Controller;
 use App\Services\UserService;
 use App\Trait\TransformData;
+use App\Transformers\API\FreelancerTransformer;
 use App\Transformers\API\UserTransformer;
 use Illuminate\Http\JsonResponse;
 
@@ -38,7 +39,7 @@ class FreelancerController extends Controller
             data: $this->transformCollection($this->service->allWhere([
                 ['user_type', '=', UserTypeEnum::FREELANCER->value],
                 ['status', '=', UserStatus::ACTIVE->value]
-            ], ['freelancerRegistrationRequest', 'location', 'freelancerDetail']), new UserTransformer())['data'],
+            ], ['location', 'freelancerDetail.category']), new FreelancerTransformer())['data'],
             onlyData: true
         );
     }

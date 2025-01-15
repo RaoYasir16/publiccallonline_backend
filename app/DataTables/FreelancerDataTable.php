@@ -22,11 +22,12 @@ class FreelancerDataTable extends DataTable
     public function dataTable(QueryBuilder $query): EloquentDataTable
     {
         return (new EloquentDataTable($query))
-            ->editColumn('created_at', fn (User $user) => Carbon::parse($user->created_at)->format('Y-m-d H:i a'))
+            ->editColumn('updated_at', fn (User $user) => Carbon::parse($user->updated_at)->format('Y-m-d H:i a'))
             ->editColumn('profile_picture', fn ($query) => '<div class="avatar avatar-lg me-2"><img loading="lazy" src="' . $query->profile_picture_url . '" alt="Avatar" class="rounded-circle"></div>')
             ->editColumn('status', fn ($query) => "<div class='badge {$query->status->color()}'>{$query->status->label()}</div>")
+            ->editColumn('contact', fn($query) => "<b>Email: </b><a href='mailto:{$query->email}'>{$query->email}</a><br><b>Phone: </b> {$query->phone}")
             ->addColumn('action', 'admin.freelancers.action')
-            ->rawColumns(['action', 'status', 'profile_picture'])
+            ->rawColumns(['action', 'status', 'profile_picture', 'contact'])
             ->setRowId('id');
     }
 
@@ -36,6 +37,7 @@ class FreelancerDataTable extends DataTable
     public function query(User $model): QueryBuilder
     {
         return $model->newQuery()
+            ->with(['freelancerDetail.category'])
             ->where('user_type', UserTypeEnum::FREELANCER)
             ->orderBy('created_at', 'DESC');
     }
@@ -62,10 +64,10 @@ class FreelancerDataTable extends DataTable
         return [
             Column::make('profile_picture')->addClass('text-center d-flex justify-content-center'),
             Column::make('name'),
-            Column::make('phone'),
-            Column::make('email'),
+            Column::computed('contact'),
+            Column::make('freelancer_detail.category.name')->title('Category'),
             Column::make('status'),
-            Column::make('created_at'),
+            Column::make('updated_at'),
             Column::computed('action')
                 ->exportable(false)
                 ->printable(false)
