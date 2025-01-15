@@ -21,7 +21,7 @@ class UserTransformer extends TransformerAbstract
             'phone' => (string)$model->phone,
             'email' => (string)$model->email,
             'user_type' => (string)$model->user_type->value,
-            'image' => (string)$model->profile_picture_url,
+            'profile_picture' => (string)$model->profile_picture_url,
             'fcm_token' => (string)$model->fcm_token,
             'freelancer_request_status' => '',
             'about' => '',
