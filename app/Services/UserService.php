@@ -173,11 +173,13 @@ class UserService extends BaseService
         if (empty($data['fcm_token'])) {
             unset($data['fcm_token']);
         }
-        if ( ! empty($data['profile_picture'])) {
+        if ( ! empty($data['image'])) {
             // TODO::Remove old image
-            $data['profile_picture'] = Storage::disk('public')->put(User::PROFILE_PICTURE_STORAGE_DIRECTORY, $data['profile_picture']);
+            $data['profile_picture'] = Storage::disk('public')->put(User::PROFILE_PICTURE_STORAGE_DIRECTORY, $data['image']);
+            unset($data['image']);
         } else {
             unset($data['profile_picture']);
+            unset($data['image']);
         }
         return $this->update($userId, $data);
     }
