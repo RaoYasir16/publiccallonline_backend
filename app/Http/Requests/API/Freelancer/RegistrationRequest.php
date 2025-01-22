@@ -39,6 +39,7 @@ class RegistrationRequest extends FormRequest
         return [
             'about' => 'required|string',
             'category_id' => 'required|exists:freelancer_categories,id',
+            'whatsapp_number' => 'required|string',
         ];
     }
 }

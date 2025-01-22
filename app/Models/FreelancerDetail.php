@@ -19,7 +19,8 @@ class FreelancerDetail extends Model
     protected $fillable = [
         'user_id',
         'category_id',
-        'about'
+        'about',
+        'whatsapp_number'
     ];
 
     /**
