@@ -117,10 +117,10 @@ class UserTransformer extends TransformerAbstract
         if ($model->relationLoaded('country') && $model->relationLoaded('city')) {
             $countryDetails = $model->country;
             $cityDetails = $model->city;
-            $data['country_id'] = $countryDetails?->id;
+            $data['country_id'] = $countryDetails->id ?? -1;
             $data['country_name'] = $countryDetails?->name;
             $data['country_emoji'] = $countryDetails?->emoji;
-            $data['city_id'] = $cityDetails?->id;
+            $data['city_id'] = $cityDetails->id ?? -1;
             $data['city_name'] = $cityDetails?->name;
         }
     }
