@@ -29,7 +29,7 @@ class FreelancerRequestDataTable extends DataTable
                 return '<div><b>Category:</b> ' . ( ! $query->category ? 'N/A' : $query->category->name) . '</div>' .
                     '<div><b>About:</b> ' . ($query->data['about'] ?? '') . '</div>';
             })
-            ->addColumn('action', fn ($query) => $query->status !== RequestStatusEnum::APPROVED ? view('admin.freelancer-requests.action') : '')
+            ->addColumn('action', fn ($query) => RequestStatusEnum::APPROVED !== $query->status ? view('admin.freelancer-requests.action') : '')
             ->rawColumns(['action', 'status', 'details'])
             ->setRowId('id');
     }

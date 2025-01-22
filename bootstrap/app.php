@@ -56,7 +56,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $exceptions->render(function (Exception $e, Request $request) {
             if ($request->is('api/*') || $request->ajax()) {
-                $status = $e->getCode() == 422 ? 422 : 500;
+                $status = 422 === $e->getCode() ? 422 : 500;
                 $message = $e->getMessage();
                 if ("This action is unauthorized." === $e->getMessage()) {
                     $status = 403;
