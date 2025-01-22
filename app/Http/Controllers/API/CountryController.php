@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
-use App\Models\Country;
+use App\Http\Requests\API\Country\CitiesRequest;
 use App\Services\CityService;
 use App\Services\CountryService;
 use App\Trait\TransformData;
@@ -51,13 +51,16 @@ class CountryController extends Controller
     /**
      * Cities Of Country
      *
-     * @param string $countryId
+     * @param CitiesRequest $request
      * @return JsonResponse
      */
-    public function cities(string $countryId): JsonResponse
+    public function cities(CitiesRequest $request): JsonResponse
     {
         return $this->returnJsonResponse(
-            data: $this->transformCollection($this->cityService->allWhere(['country_id' => $countryId]), CityTransformer::class)['data'] ?? [],
+            data: $this->transformCollection(
+                $this->cityService->allWhere(['country_id' => $request->validated()['country_id']]),
+                CityTransformer::class
+            )['data'] ?? [],
             onlyData: true
         );
     }

@@ -7,7 +7,7 @@ Route::get('config', [App\Http\Controllers\API\ConfigController::class, 'index']
 
 // Countries and cities
 Route::get('countries', [App\Http\Controllers\API\CountryController::class, 'countries']);
-Route::get('countries/{countryId}/cities', [App\Http\Controllers\API\CountryController::class, 'cities']);
+Route::get('country/cities', [App\Http\Controllers\API\CountryController::class, 'cities']);
 
 // Authentication APIs
 Route::prefix('auth')->group(function (): void {
