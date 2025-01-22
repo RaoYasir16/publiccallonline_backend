@@ -87,8 +87,8 @@ class UserTransformer extends TransformerAbstract
                 $longitude = $model->city->longitude ?? 0.00;
                 $latitude = $model->city->latitude ?? 0.00;
             }
-            $data['latitude'] = $latitude;
-            $data['longitude'] = $longitude;
+            $data['latitude'] = (double)$latitude;
+            $data['longitude'] = (double)$longitude;
         }
     }
 
