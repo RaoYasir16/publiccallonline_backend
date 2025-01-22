@@ -13,7 +13,7 @@ class CountryTransformer extends TransformerAbstract
             'id' => $model->id,
             'name' => $model->name,
             'emoji' => $model->emoji,
-            'code' => $model->code,
+            'phonecode' => $model->phonecode,
         ];
     }
 }
