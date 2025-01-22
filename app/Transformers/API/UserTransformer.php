@@ -47,7 +47,6 @@ class UserTransformer extends TransformerAbstract
             'freelancer_request_status' => null,
             'about' => null,
             'category_id' => -1,
-            'location' => null,
         ];
     }
 
@@ -82,11 +81,11 @@ class UserTransformer extends TransformerAbstract
         if ($model->relationLoaded('location')) {
             $location = $model->location;
             if ($location) {
-                $longitude = $location->longitude;
-                $latitude = $location->latitude;
+                $longitude = $location->longitude ?? 0.00;
+                $latitude = $location->latitude ?? 0.00;
             } else {
-                $longitude = $model->city?->longitude;
-                $latitude = $model->city?->latitude;
+                $longitude = $model->city->longitude ?? 0.00;
+                $latitude = $model->city->latitude ?? 0.00;
             }
             $data['latitude'] = $latitude;
             $data['longitude'] = $longitude;
