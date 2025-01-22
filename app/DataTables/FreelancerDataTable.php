@@ -25,7 +25,7 @@ class FreelancerDataTable extends DataTable
             ->editColumn('updated_at', fn (User $user) => Carbon::parse($user->updated_at)->format('Y-m-d H:i a'))
             ->editColumn('profile_picture', fn ($query) => '<div class="avatar avatar-lg me-2"><img loading="lazy" src="' . $query->profile_picture_url . '" alt="Avatar" class="rounded-circle"></div>')
             ->editColumn('status', fn ($query) => "<div class='badge {$query->status->color()}'>{$query->status->label()}</div>")
-            ->editColumn('contact', fn($query) => "<b>Email: </b><a href='mailto:{$query->email}'>{$query->email}</a><br><b>Phone: </b> {$query->phone}")
+            ->editColumn('contact', fn ($query) => "<b>Email: </b><a href='mailto:{$query->email}'>{$query->email}</a><br><b>Phone: </b> {$query->phone}")
             ->addColumn('action', 'admin.freelancers.action')
             ->rawColumns(['action', 'status', 'profile_picture', 'contact'])
             ->setRowId('id');

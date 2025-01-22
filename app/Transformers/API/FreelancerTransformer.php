@@ -2,7 +2,6 @@
 
 namespace App\Transformers\API;
 
-use App\Enums\Freelancer\RequestStatusEnum;
 use Illuminate\Database\Eloquent\Model;
 use League\Fractal\TransformerAbstract;
 

@@ -8,7 +8,6 @@ use App\Http\Controllers\Controller;
 use App\Services\UserService;
 use App\Trait\TransformData;
 use App\Transformers\API\FreelancerTransformer;
-use App\Transformers\API\UserTransformer;
 use Illuminate\Http\JsonResponse;
 
 class FreelancerController extends Controller
