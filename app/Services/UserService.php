@@ -175,8 +175,8 @@ class UserService extends BaseService
             unset($data['fcm_token']);
         }
         if (empty($data['country_id'])) {
-            unset($data['country_id']);
-            unset($data['city_id']);
+            unset($data['country_id'], $data['city_id']);
+
         }
         if ( ! empty($data['image'])) {
             // TODO::Remove old image

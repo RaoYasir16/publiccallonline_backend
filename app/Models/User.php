@@ -6,6 +6,7 @@ use App\Enums\User\UserStatus;
 use App\Enums\User\UserTypeEnum;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -105,6 +106,26 @@ class User extends Authenticatable implements MustVerifyEmail
     public function freelancerDetail(): HasOne
     {
         return $this->hasOne(FreelancerDetail::class);
+    }
+
+    /**
+     * Relation with Country
+     *
+     * @return BelongsTo
+     */
+    public function country(): BelongsTo
+    {
+        return $this->belongsTo(Country::class);
+    }
+
+    /**
+     * Relation with City
+     *
+     * @return BelongsTo
+     */
+    public function city(): BelongsTo
+    {
+        return $this->belongsTo(City::class);
     }
 
     /**

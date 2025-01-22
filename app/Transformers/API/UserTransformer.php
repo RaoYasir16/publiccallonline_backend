@@ -16,7 +16,27 @@ class UserTransformer extends TransformerAbstract
      */
     public function transform(Model $model): array
     {
-        $data = [
+        // Basic User Details
+        $data = $this->getBasicDetails($model);
+
+        // Add Relations
+        $this->addFreelancerRegistrationRequest($model, $data);
+        $this->addLocation($model, $data);
+        $this->addFreelancerDetails($model, $data);
+        $this->addCountryAndCityDetails($model, $data);
+
+        return $data;
+    }
+
+    /**
+     * Get basic details of the user.
+     *
+     * @param Model $model
+     * @return array
+     */
+    private function getBasicDetails(Model $model): array
+    {
+        return [
             'id' => (int)$model->id,
             'name' => (string)$model->name,
             'phone' => (string)$model->phone,
@@ -24,40 +44,84 @@ class UserTransformer extends TransformerAbstract
             'user_type' => (string)$model->user_type->value,
             'image' => (string)$model->profile_picture_url,
             'fcm_token' => (string)$model->fcm_token,
-            'freelancer_request_status' => '',
-            'about' => '',
+            'freelancer_request_status' => null,
+            'about' => null,
             'category_id' => -1,
+            'location' => null,
         ];
+    }
 
+    /**
+     * Add freelancer registration request data to the user details.
+     *
+     * @param Model $model
+     * @param array &$data
+     * @return void
+     */
+    private function addFreelancerRegistrationRequest(Model $model, array &$data): void
+    {
         if ($model->relationLoaded('freelancerRegistrationRequest')) {
             $freelancerRequest = $model->freelancerRegistrationRequest;
             if ($freelancerRequest) {
-                $data['about'] = $freelancerRequest->data['about'] ?? null;
-                $data['category_id'] = $freelancerRequest->data['category_id'] ?? null;
-                $data['freelancer_request_status'] = $freelancerRequest->status->value;
+                $data['about'] = $freelancerRequest->data['about'] ?? $data['about'];
+                $data['category_id'] = $freelancerRequest->data['category_id'] ?? $data['category_id'];
+                $data['freelancer_request_status'] = $freelancerRequest->status->value ?? $data['freelancer_request_status'];
             }
         }
+    }
 
+    /**
+     * Add location data to the user details.
+     *
+     * @param Model $model
+     * @param array &$data
+     * @return void
+     */
+    private function addLocation(Model $model, array &$data): void
+    {
         if ($model->relationLoaded('location')) {
             $location = $model->location;
             if ($location) {
-                $data['location'] = [
-                    'longitude' => $location->longitude,
-                    'latitude' => $location->latitude,
-                ];
+                $longitude = $location->longitude;
+                $latitude = $location->latitude;
+            } else {
+                $longitude = $model->city?->longitude;
+                $latitude = $model->city?->latitude;
             }
+            $data['latitude'] = $latitude;
+            $data['longitude'] = $longitude;
         }
+    }
 
+    /**
+     * Add freelancer details to the user details.
+     *
+     * @param Model $model
+     * @param array &$data
+     * @return void
+     */
+    private function addFreelancerDetails(Model $model, array &$data): void
+    {
         if ($model->relationLoaded('freelancerDetail')) {
             $freelancerDetail = $model->freelancerDetail;
             if ($freelancerDetail) {
-                $data['about'] = $freelancerDetail->about;
-                $data['category_id'] = $freelancerDetail->category_id;
+                $data['about'] = $freelancerDetail->about ?? $data['about'];
+                $data['category_id'] = $freelancerDetail->category_id ?? $data['category_id'];
                 $data['freelancer_request_status'] = RequestStatusEnum::APPROVED->value;
             }
         }
-
-        return $data;
     }
 
+    private function addCountryAndCityDetails(Model $model, array &$data): void
+    {
+        if ($model->relationLoaded('country') && $model->relationLoaded('city')) {
+            $countryDetails = $model->country;
+            $cityDetails = $model->city;
+            $data['country_id'] = $countryDetails->id;
+            $data['country_name'] = $countryDetails->name;
+            $data['country_emoji'] = $countryDetails->emoji;
+            $data['city_id'] = $cityDetails->id;
+            $data['city_name'] = $cityDetails->name;
+        }
+    }
 }
