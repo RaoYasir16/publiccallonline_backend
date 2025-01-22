@@ -6,6 +6,7 @@ use App\DataTables\FreelancerRequestDataTable;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\FreelancerStatusRequest;
 use App\Services\FreelancerRequestService;
+use Exception;
 use Illuminate\Http\JsonResponse;
 
 class FreelancerRequestController extends Controller
@@ -59,15 +60,16 @@ class FreelancerRequestController extends Controller
      * @param FreelancerStatusRequest $request
      * @param string $id
      * @return JsonResponse
+     * @throws Exception
      */
-    public function update(FreelancerStatusRequest $request, string $id)
+    public function update(FreelancerStatusRequest $request, string $id): JsonResponse
     {
         if ( ! request()->ajax()) {
             abort(404);
         }
 
         $validatedData = $request->validated();
-        $this->service->update($id, $validatedData);
+        $this->service->adminUpdateRequest($id, $validatedData);
 
         return $this->returnJsonResponse('Record Updated Successfully');
 

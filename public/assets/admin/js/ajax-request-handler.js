@@ -26,7 +26,11 @@ function sendRequest(route, method, formData, eventTarget) {
                         showToast(errors[key], 'error');
                     }
                 } else {
-                    showToast(errorThrown, 'error')
+                    if (jqXHR.responseJSON?.message) {
+                        showToast(jqXHR.responseJSON?.message, 'error')
+                    } else {
+                        showToast(errorThrown, 'error')
+                    }
                 }
                 reject(errorThrown);
             }

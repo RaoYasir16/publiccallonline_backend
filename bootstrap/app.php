@@ -25,7 +25,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withExceptions(function (Exceptions $exceptions): void {
 
         $exceptions->render(function (NotFoundHttpException $e, Request $request) {
-            if ($request->is('api/*')) {
+            if ($request->is('api/*') || $request->ajax()) {
                 return response()->json([
                     'success' => false,
                     'errors' => [$e->getMessage()],
@@ -34,7 +34,7 @@ return Application::configure(basePath: dirname(__DIR__))
         });
 
         $exceptions->render(function (ValidationException $e, Request $request) {
-            if ($request->is('api/*')) {
+            if ($request->is('api/*') || $request->ajax()) {
                 $errors = array_map(fn ($ers) => $ers[0], $e->errors());
                 return response()->json([
                     'success' => false,
@@ -44,7 +44,7 @@ return Application::configure(basePath: dirname(__DIR__))
         });
 
         $exceptions->render(function (AuthenticationException $e, Request $request) {
-            if ($request->is('api/*')) {
+            if ($request->is('api/*') || $request->ajax()) {
                 return response()->json([
                     'success' => false,
                     'errors' => [
@@ -55,8 +55,8 @@ return Application::configure(basePath: dirname(__DIR__))
         });
 
         $exceptions->render(function (Exception $e, Request $request) {
-            if ($request->is('api/*')) {
-                $status = 500;
+            if ($request->is('api/*') || $request->ajax()) {
+                $status = $e->getCode() == 422 ? 422 : 500;
                 $message = $e->getMessage();
                 if ("This action is unauthorized." === $e->getMessage()) {
                     $status = 403;

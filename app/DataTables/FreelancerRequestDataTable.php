@@ -3,6 +3,7 @@
 namespace App\DataTables;
 
 use App\DataTables\Partials\TablePartials;
+use App\Enums\Freelancer\RequestStatusEnum;
 use App\Models\FreelancerRequest;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder as QueryBuilder;
@@ -28,7 +29,7 @@ class FreelancerRequestDataTable extends DataTable
                 return '<div><b>Category:</b> ' . ( ! $query->category ? 'N/A' : $query->category->name) . '</div>' .
                     '<div><b>About:</b> ' . ($query->data['about'] ?? '') . '</div>';
             })
-            ->addColumn('action', 'admin.freelancer-requests.action')
+            ->addColumn('action', fn ($query) => $query->status !== RequestStatusEnum::APPROVED ? view('admin.freelancer-requests.action') : '')
             ->rawColumns(['action', 'status', 'details'])
             ->setRowId('id');
     }
