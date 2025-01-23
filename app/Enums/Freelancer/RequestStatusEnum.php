@@ -10,6 +10,20 @@ enum RequestStatusEnum: string
     case REJECTED = 'rejected';
 
     /**
+     * Return available statuses for Profile Update Requests
+     *
+     * @return RequestStatusEnum[]
+     */
+    public static function profileUpdateCases(): array
+    {
+        return [
+            self::PENDING,
+            self::APPROVED,
+            self::REJECTED,
+        ];
+    }
+
+    /**
      * Returns Label
      *
      * @return string
