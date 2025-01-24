@@ -119,6 +119,7 @@ class UserTransformer extends TransformerAbstract
             $data['country_id'] = $countryDetails->id ?? -1;
             $data['country_name'] = $countryDetails?->name;
             $data['country_emoji'] = $countryDetails?->emoji;
+            $data['phone_code'] = $countryDetails?->phonecode;
             $data['city_id'] = $cityDetails->id ?? -1;
             $data['city_name'] = $cityDetails?->name;
         }
