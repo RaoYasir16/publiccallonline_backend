@@ -26,6 +26,8 @@ Route::middleware('auth:sanctum')->group(function (): void {
     // Users Routs
     Route::get('/user', [App\Http\Controllers\API\UserController::class, 'show']);
     Route::post('/update-profile', [App\Http\Controllers\API\UserController::class, 'update']);
+    //TODO::Complete this api
+    Route::post('/update-fcm-token', [App\Http\Controllers\API\UserController::class, 'updateFcmToken']);
 
     // Update Location
     Route::post('/update-location', [App\Http\Controllers\API\UserLocationController::class, 'update']);

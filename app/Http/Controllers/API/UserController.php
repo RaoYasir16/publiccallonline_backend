@@ -5,6 +5,7 @@ namespace App\Http\Controllers\API;
 use App\Enums\User\UserTypeEnum;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\API\User\UpdateRequest;
+use App\Services\FreelancerProfileUpdateRequestService;
 use App\Services\UserService;
 use App\Trait\TransformData;
 use App\Transformers\API\UserTransformer;
@@ -22,11 +23,18 @@ class UserController extends Controller
     private UserService $service;
 
     /**
-     * @param UserService $service
+     * @var FreelancerProfileUpdateRequestService $freelancerProfileUpdateRequestService
      */
-    public function __construct(UserService $service)
+    private FreelancerProfileUpdateRequestService $freelancerProfileUpdateRequestService;
+
+    /**
+     * @param UserService $service
+     * @param FreelancerProfileUpdateRequestService $freelancerProfileUpdateRequestService
+     */
+    public function __construct(UserService $service, FreelancerProfileUpdateRequestService $freelancerProfileUpdateRequestService)
     {
         $this->service = $service;
+        $this->freelancerProfileUpdateRequestService = $freelancerProfileUpdateRequestService;
     }
 
     /**
@@ -53,10 +61,17 @@ class UserController extends Controller
      *
      * @param UpdateRequest $request
      * @return JsonResponse
+     * @throws \Exception
      */
     public function update(UpdateRequest $request): JsonResponse
     {
+        if (UserTypeEnum::FREELANCER === Auth::user()->user_type) {
+            $this->freelancerProfileUpdateRequestService->updateOrCreateProfileUpdateRequest(Auth::user(), $request->validated());
+
+            return $this->returnJsonResponse("Request Submitted, We will review and notify you.");
+        }
         $this->service->updateUser($request->validated(), Auth::id());
+
         return $this->returnJsonResponse("Profile Updated Successfully");
     }
 }
