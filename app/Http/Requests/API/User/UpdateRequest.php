@@ -36,7 +36,7 @@ class UpdateRequest extends FormRequest
             'city_id' => ['nullable', 'required_with:country_id', Rule::exists('cities', 'id')->where('country_id', $countryId),],
         ];
 
-        if ($user?->user_type == UserTypeEnum::FREELANCER) {
+        if (UserTypeEnum::FREELANCER === $user?->user_type) {
             $validationRules['about'] = 'nullable|string';
             $validationRules['category_id'] = 'nullable|exists:freelancer_categories,id';
             $validationRules['whatsapp_number'] = 'nullable|string';

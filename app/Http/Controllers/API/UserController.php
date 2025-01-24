@@ -9,6 +9,7 @@ use App\Services\FreelancerProfileUpdateRequestService;
 use App\Services\UserService;
 use App\Trait\TransformData;
 use App\Transformers\API\UserTransformer;
+use Exception;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -61,7 +62,7 @@ class UserController extends Controller
      *
      * @param UpdateRequest $request
      * @return JsonResponse
-     * @throws \Exception
+     * @throws Exception
      */
     public function update(UpdateRequest $request): JsonResponse
     {

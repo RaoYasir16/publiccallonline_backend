@@ -6,7 +6,7 @@ use App\Enums\Freelancer\RequestStatusEnum;
 use App\Models\FreelancerProfileUpdateRequest;
 use App\Models\User;
 use App\Repositories\FreelancerProfileUpdateRequestRepository;
-use Illuminate\Database\Eloquent\Model;
+use Exception;
 use Illuminate\Support\Facades\Storage;
 
 class FreelancerProfileUpdateRequestService extends BaseService
@@ -47,11 +47,11 @@ class FreelancerProfileUpdateRequestService extends BaseService
         if ($exitingPendingRequest) {
             // Validate $data
             $validData = array_filter($data, function ($value) {
-                return !is_null($value) && $value !== ''; // Filter out null and empty string values
+                return null !== $value && '' !== $value; // Filter out null and empty string values
             });
 
-            if (!count($validData)) {
-                throw new \Exception('Invalid Data provided', 422);
+            if ( ! count($validData)) {
+                throw new Exception('Invalid Data provided', 422);
             }
             $mergedData = array_replace($exitingPendingRequest->data, $validData);
             $this->update($exitingPendingRequest->id, ['data' => $mergedData]);
