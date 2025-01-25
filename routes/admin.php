@@ -41,6 +41,7 @@ Route::middleware('auth:admin')->group(function (): void {
     Route::resource('/freelancer-categories', App\Http\Controllers\Admin\FreelancerCategoryController::class);
     Route::resource('/freelancers', App\Http\Controllers\Admin\FreelancerController::class);
     Route::resource('/freelancer-requests', App\Http\Controllers\Admin\FreelancerRequestController::class);
+    Route::resource('/freelancer-update-requests', App\Http\Controllers\Admin\FreelancerUpdateRequestController::class);
 
 
     Route::prefix('system-setting')->name('system-settings.')->group(function (): void {

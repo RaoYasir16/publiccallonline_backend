@@ -54,7 +54,13 @@
         <li class="menu-item {{ request()->is('admin/freelancer-requests') ? 'active' : '' }}">
             <a href="{{ route('admin.freelancer-requests.index') }}" class="menu-link">
                 <i class="menu-icon tf-icons ti ti-users-plus"></i>
-                Freelancer Requests
+                New Requests
+            </a>
+        </li>
+        <li class="menu-item {{ request()->is('admin/freelancer-update-requests') ? 'active' : '' }}">
+            <a href="{{ route('admin.freelancer-update-requests.index') }}" class="menu-link">
+                <i class="menu-icon tf-icons ti ti-user-exclamation"></i>
+                Update Requests
             </a>
         </li>
         <li class="menu-item {{ request()->is('admin/freelancers') ? 'active' : '' }}">
