@@ -93,9 +93,9 @@ class BookingController extends Controller
     {
         return $this->returnJsonResponse(
             data: $this->transformModel(
-            $this->service->updateBooking(Auth::id(), $request->validated()),
-            BookingTransformer::class
-        )['data'] ?? [],
+                $this->service->updateBooking(Auth::id(), $request->validated()),
+                BookingTransformer::class
+            )['data'] ?? [],
             onlyData: true,
         );
     }
