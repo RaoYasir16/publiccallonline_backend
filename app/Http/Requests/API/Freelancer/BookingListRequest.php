@@ -27,7 +27,7 @@ class BookingListRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'status' => ['required', new Enum(StatusEnum::class)],
+            'status' => ['nullable', new Enum(StatusEnum::class)],
             'limit' => 'nullable|integer',
             'offset' => 'nullable|integer',
         ];

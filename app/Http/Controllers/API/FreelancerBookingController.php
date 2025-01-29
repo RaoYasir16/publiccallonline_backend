@@ -38,8 +38,11 @@ class FreelancerBookingController extends Controller
         $validatedData = $request->validated();
         $conditions = [
             ['freelancer_id', '=', Auth::id()],
-            ['status', '=', $validatedData['status']]
         ];
+        if (isset($validatedData['status'])) {
+            $conditions[] = ['status', '=', $validatedData['status']];
+        }
+
         $bookings = $this->service->allPaginated($validatedData['limit'] ?? 10, $conditions, [], $validatedData['offset'] ?? null);
         $responseData = [
             'bookings' => $this->transformCollection($bookings, BookingTransformer::class)['data'] ?? []
