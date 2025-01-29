@@ -40,8 +40,8 @@ Route::middleware('auth:sanctum')->group(function (): void {
         // Portfolio
         Route::prefix('portfolio')->group(function (): void {
             Route::get('/', [App\Http\Controllers\API\FreelancerPortfolioController::class, 'index']);
-            Route::get('/store', [App\Http\Controllers\API\FreelancerPortfolioController::class, 'store']);
-            Route::get('/delete', [App\Http\Controllers\API\FreelancerPortfolioController::class, 'delete']);
+            Route::post('/store', [App\Http\Controllers\API\FreelancerPortfolioController::class, 'store']);
+            Route::post('/delete', [App\Http\Controllers\API\FreelancerPortfolioController::class, 'delete']);
         });
 
         // Freelancer Request
