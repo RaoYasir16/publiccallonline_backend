@@ -68,7 +68,7 @@ interface IBaseRepository
     /**
      * Get All Records paginated
      */
-    public function paginate(int $paginate, array $conditions, array $relations = []): LengthAwarePaginator;
+    public function paginate(int $paginate, array $conditions, array $relations = [], $page = null): LengthAwarePaginator;
 
     /**
      * Return all data

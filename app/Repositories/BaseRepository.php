@@ -133,9 +133,9 @@ class BaseRepository implements IBaseRepository
     /**
      * Get All Records paginated
      */
-    public function paginate(int $paginate, array $conditions, array $relations = []): LengthAwarePaginator
+    public function paginate(int $paginate, array $conditions, array $relations = [], $page = null): LengthAwarePaginator
     {
-        return $this->model->query()->with($relations)->where($conditions)->latest()->paginate($paginate);
+        return $this->model->query()->with($relations)->where($conditions)->latest()->paginate($paginate, ['*'], 'page', $page);
     }
 
     /**

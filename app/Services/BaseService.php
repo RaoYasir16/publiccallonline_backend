@@ -111,9 +111,9 @@ class BaseService implements IBaseService
     /**
      * Get All Records paginated
      */
-    public function allPaginated(int $paginate, array $conditions = [], array $relations = []): LengthAwarePaginator
+    public function allPaginated(int $paginate, array $conditions = [], array $relations = [], $page = null): LengthAwarePaginator
     {
-        return $this->repository->paginate($paginate, $conditions, $relations);
+        return $this->repository->paginate($paginate, $conditions, $relations, $page);
     }
 
     /**

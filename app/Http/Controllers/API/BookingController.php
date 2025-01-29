@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\API\Booking\BookingRequest;
 use App\Http\Requests\API\Booking\CreateRequest;
 use App\Http\Requests\API\Booking\DeleteAttachmentRequest;
 use App\Http\Requests\API\Booking\UpdateRequest;
@@ -35,15 +36,21 @@ class BookingController extends Controller
      *
      * @return JsonResponse
      */
-    public function index(): JsonResponse
+    public function index(BookingRequest $request): JsonResponse
     {
-        return $this->returnJsonResponse(
-            data: $this->transformPaginatedCollection(
-                $this->service->allPaginated(10, ['user_id' => auth()->id()]),
-                BookingTransformer::class
-            ),
-            onlyData: true
-        );
+        $validatedData = $request->validated();
+        $conditions = [
+            ['user_id', '=', Auth::id()],
+        ];
+        if (isset($validatedData['status'])) {
+            $conditions[] = ['status', '=', $validatedData['status']];
+        }
+        $bookings = $this->service->allPaginated($validatedData['limit'] ?? 10, $conditions, [], $validatedData['offset'] ?? null);
+        $responseData = [
+            'bookings' => $this->transformCollection($bookings, BookingTransformer::class)['data'] ?? []
+        ];
+
+        return $this->returnJsonResponse(data: array_merge($validatedData, $responseData), onlyData: true);
     }
 
     /**
