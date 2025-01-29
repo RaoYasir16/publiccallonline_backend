@@ -44,10 +44,7 @@ class FreelancerBookingController extends Controller
         }
 
         $bookings = $this->service->allPaginated($validatedData['limit'] ?? 10, $conditions, [], $validatedData['offset'] ?? null);
-        $responseData = [
-            'bookings' => $this->transformCollection($bookings, BookingTransformer::class)['data'] ?? []
-        ];
 
-        return $this->returnJsonResponse(data: array_merge($validatedData, $responseData), onlyData: true);
+        return $this->returnJsonResponse(data: $this->transformCollection($bookings, BookingTransformer::class)['data'] ?? [], onlyData: true);
     }
 }
