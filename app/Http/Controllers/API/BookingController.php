@@ -1,0 +1,95 @@
+<?php
+
+namespace App\Http\Controllers\API;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\API\Booking\CreateRequest;
+use App\Http\Requests\API\Booking\DeleteAttachmentRequest;
+use App\Http\Requests\API\Booking\UpdateRequest;
+use App\Services\BookingService;
+use App\Trait\TransformData;
+use App\Transformers\API\BookingTransformer;
+use Exception;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Auth;
+
+class BookingController extends Controller
+{
+    use TransformData;
+
+    /**
+     * @var BookingService $service
+     */
+    private BookingService $service;
+
+    /**
+     * @param BookingService $service
+     */
+    public function __construct(BookingService $service)
+    {
+        $this->service = $service;
+    }
+
+    /**
+     * User's Bookings
+     *
+     * @return JsonResponse
+     */
+    public function index(): JsonResponse
+    {
+        return $this->returnJsonResponse(
+            data: $this->transformPaginatedCollection(
+                $this->service->allPaginated(10, ['user_id' => auth()->id()]),
+                BookingTransformer::class
+            ),
+            onlyData: true
+        );
+    }
+
+    /**
+     * Create New Booking
+     *
+     * @param CreateRequest $request
+     * @return JsonResponse
+     */
+    public function create(CreateRequest $request): JsonResponse
+    {
+        $booking = $this->service->createBooking($request->validated(), Auth::id());
+        return $this->returnJsonResponse(
+            data: $this->transformModel($booking, BookingTransformer::class)['data'] ?? [],
+            onlyData: true
+        );
+    }
+
+    /**
+     * Delete Attachment
+     *
+     * @param DeleteAttachmentRequest $request
+     * @return JsonResponse
+     * @throws Exception
+     */
+    public function deleteAttachment(DeleteAttachmentRequest $request): JsonResponse
+    {
+        $validatedData = $request->validated();
+        $this->service->deleteAttachment($validatedData['booking_id'], Auth::id(), $validatedData['attachment_name']);
+        return $this->returnJsonResponse(message: "Attachment Removed successfully");
+    }
+
+    /**
+     * Update Appointment
+     *
+     * @param UpdateRequest $request
+     * @return JsonResponse
+     * @throws Exception
+     */
+    public function update(UpdateRequest $request): JsonResponse
+    {
+        return $this->returnJsonResponse(
+            data: $this->transformModel(
+                $this->service->updateBooking(Auth::id(), $request->validated()),
+                BookingTransformer::class
+            )['data'] ?? [],
+            onlyData: true,
+        );
+    }
+}

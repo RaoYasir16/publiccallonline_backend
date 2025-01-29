@@ -2,7 +2,13 @@
 
 namespace App\Services;
 
+use App\Enums\Booking\StatusEnum;
+use App\Models\Booking;
 use App\Repositories\BookingRepository;
+use Exception;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class BookingService extends BaseService
 {
@@ -14,5 +20,117 @@ class BookingService extends BaseService
     public function __construct(BookingRepository $baseRepository)
     {
         parent::__construct($baseRepository);
+    }
+
+    /**
+     * @param array $data
+     * @param int $userId
+     * @return Model|null
+     */
+    public function createBooking(array $data, int $userId): ?Model
+    {
+        $data['user_id'] = $userId;
+        $data['status'] = StatusEnum::PENDING;
+        $attachments = null;
+        if (isset($data['attachments'])) {
+            $attachments = $data['attachments'];
+            unset($data['attachments']);
+        }
+        $booking = $this->create($data);
+
+        if ( ! empty($attachments) && is_array($attachments) && count($attachments)) {
+            foreach ($attachments as $attachment) {
+                $directory = Booking::STORAGE_DIRECTORY . '/' . $booking->booking_id;
+                $attachmentsList[] = Storage::disk('public')->put($directory, $attachment);
+            }
+            $booking = $this->update($booking->id, ['attachments' => $attachmentsList]);
+        }
+
+        return $booking;
+    }
+
+    /**
+     * @throws Exception
+     */
+    public function deleteAttachment(int $bookingId, int $userId, string $attachmentName): void
+    {
+        // Find the booking
+        $booking = $this->findOrFail($bookingId);
+
+        if ($booking->user_id !== $userId) {
+            throw new Exception('You are not allowed to perform this action');
+        }
+
+        // Check if the file exists and delete it
+        if (Storage::disk('public')->exists($attachmentName)) {
+            Storage::disk('public')->delete($attachmentName);
+        }
+    }
+
+    /**
+     * Update Booking
+     *
+     * @param int $userId
+     * @param array $data
+     * @return Model|null
+     * @throws Exception
+     */
+    public function updateBooking(int $userId, array $data): ?Model
+    {
+        try {
+            DB::beginTransaction();
+            $booking = $this->findOrFail($data['booking_id']);
+
+            if (StatusEnum::PENDING === $booking->status) {
+                if ($booking->user_id === $userId) {
+                    // User can only Cancel the appointment or update Attachments or Description
+                    if (isset($data['status']) && $data['status'] !== StatusEnum::CANCELLED->value) {
+                        throw new Exception('You are not allowed to update the booking status.');
+                    }
+
+                    // Handle Attachments
+                    if ( ! empty($data['attachments']) && is_array($data['attachments'])) {
+                        $attachmentsList = [];
+
+                        foreach ($data['attachments'] as $attachment) {
+                            $directory = Booking::STORAGE_DIRECTORY . '/' . $booking->booking_id;
+                            $attachmentsList[] = Storage::disk('public')->put($directory, $attachment);
+                        }
+
+                        // Ensure existing attachments are an array
+                        $existingAttachments = $booking->attachments ?? [];
+                        if ( ! is_array($existingAttachments)) {
+                            $existingAttachments = [];
+                        }
+
+                        // Merge new and existing attachments
+                        $data['attachments'] = array_merge($existingAttachments, $attachmentsList);
+                    }
+
+                    // Update the booking
+                    $booking = $this->update($booking->id, $data);
+
+                } elseif ($booking->freelancer_id === $userId) {
+                    // Freelancer can only Accept or Reject a pending appointment
+                    if (isset($data['status'])) {
+                        if ( ! in_array($data['status'], [StatusEnum::CONFIRMED->value, StatusEnum::REJECTED->value], true)) {
+                            throw new Exception('You are not allowed to update the booking status.');
+                        }
+                        $booking = $this->update($booking->id, ['status' => $data['status']]);
+                    }
+                }
+            } else {
+                throw new Exception('Booking cannot be updated.');
+            }
+
+            DB::commit();
+        } catch (Exception $exception) {
+            DB::rollBack();
+            throw $exception;
+        }
+
+        // TODO:: On Status Change Generate Notification
+
+        return $booking;
     }
 }
