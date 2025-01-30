@@ -39,7 +39,7 @@ class FreelancerPortfolioController extends Controller
         $portfolio = $this->service->orderBy('created_at', 'desc', [['freelancer_id', '=', Auth::id()]]);
 
         return $this->returnJsonResponse(
-            data: $this->transformCollection($portfolio, FreelancerPortfolioTransformer::class),
+            data: $this->transformCollection($portfolio, FreelancerPortfolioTransformer::class)['data'],
             onlyData: true
         );
     }

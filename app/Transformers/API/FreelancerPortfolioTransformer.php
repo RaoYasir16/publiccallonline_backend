@@ -15,7 +15,6 @@ class FreelancerPortfolioTransformer extends TransformerAbstract
     {
         return [
             'id' => (int)$freelancerPortfolio->id,
-            'image' => $freelancerPortfolio->image,
             'image_url' => $freelancerPortfolio->image_url,
         ];
     }

@@ -2,11 +2,13 @@
 
 namespace App\Transformers\API;
 
+use App\Trait\TransformData;
 use Illuminate\Database\Eloquent\Model;
 use League\Fractal\TransformerAbstract;
 
 class FreelancerTransformer extends TransformerAbstract
 {
+    use TransformData;
     /**
      * A Fractal transformer.
      *
@@ -31,6 +33,7 @@ class FreelancerTransformer extends TransformerAbstract
             // Stats
             'average_rating' => 2,
             'total_jobs' => 10,
+            'portfolio' => $this->transformCollection($model->portfolio, FreelancerPortfolioTransformer::class)['data'],
         ];
     }
 }
