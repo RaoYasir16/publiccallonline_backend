@@ -19,6 +19,7 @@ class BookingTransformer extends TransformerAbstract
             'booking_id' => $booking->booking_id,
             'date' => $booking->date,
             'status' => $booking->status,
+            'time' => $booking->time,
             'description' => $booking->description,
             'attachments_url' => asset(Storage::disk('public')->url("")),
             'attachments' => $booking->attachments,
