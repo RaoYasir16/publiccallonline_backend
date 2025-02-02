@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\Booking\StatusEnum;
 use App\Enums\User\UserStatus;
 use App\Enums\User\UserTypeEnum;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
@@ -87,6 +88,58 @@ class User extends Authenticatable implements MustVerifyEmail
         return LogOptions::defaults()
             ->logFillable()
             ->logOnlyDirty();
+    }
+
+    /**
+     * Freelancer Bookings Relation
+     *
+     * @return HasMany
+     */
+    public function freelancerBookings(): HasMany
+    {
+        return $this->hasMany(Booking::class, 'freelancer_id');
+    }
+
+    /**
+     * Get Freelancer Current Status
+     *
+     * @return string
+     */
+    public function getFreelancerCurrentStatusAttribute(): string
+    {
+        if (!$this->country || empty($this->country->timezones)) {
+            return 'active'; // Default to active if timezone data is missing
+        }
+
+        $timeZone = $this->country->timezones[0]['zoneName'];
+        $currentDate = now()->setTimezone($timeZone)->toDateString();
+        $hour = (int)now()->setTimezone($timeZone)->format('H');
+
+        // Determine the current time slot
+        $currentSlot = ($hour >= 6 && $hour < 12) ? 'morning'
+            : (($hour >= 12 && $hour < 18) ? 'afternoon'
+                : (($hour >= 18 && $hour < 24) ? 'evening' : null));
+
+        if (!$currentSlot) {
+            return 'active'; // No bookings considered for midnight hours
+        }
+
+        return $this->freelancerBookings()
+            ->where('status', StatusEnum::CONFIRMED) // Adjust status field as per your database structure
+            ->where('date', $currentDate) // Ensure the booking is for today
+            ->where('time', $currentSlot) // Check if booking matches the time slot
+            ->exists() ? 'busy' : 'active';
+    }
+
+
+    /**
+     * User Bookings Relation
+     *
+     * @return HasMany
+     */
+    public function userBookings(): HasMany
+    {
+        return $this->hasMany(Booking::class, 'user_id');
     }
 
     /**

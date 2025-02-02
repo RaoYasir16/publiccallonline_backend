@@ -23,7 +23,11 @@ class BookingTransformer extends TransformerAbstract
             'description' => $booking->description,
             'attachments_url' => asset(Storage::disk('public')->url("")),
             'attachments' => $booking->attachments,
+
+            // User Details
             'user_id' => $booking->user_id,
+            'user_name' => $booking->user->name,
+            'user_image' => (string)$booking->user->profile_picture_url,
 
             // Freelancer Details
             'freelancer_id' => $booking->freelancer_id,

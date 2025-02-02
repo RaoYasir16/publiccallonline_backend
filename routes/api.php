@@ -59,6 +59,7 @@ Route::middleware('auth:sanctum')->group(function (): void {
     Route::prefix('bookings')->group(function (): void {
         // Bookings User Side
         Route::get('/', [App\Http\Controllers\API\BookingController::class, 'index']);
+        Route::get('/show/{id?}', [App\Http\Controllers\API\BookingController::class, 'show']);
         Route::post('/create', [App\Http\Controllers\API\BookingController::class, 'create']);
         Route::post('/delete/attachment', [App\Http\Controllers\API\BookingController::class, 'deleteAttachment']);
         Route::post('/update', [App\Http\Controllers\API\BookingController::class, 'update']);

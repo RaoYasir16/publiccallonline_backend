@@ -54,6 +54,22 @@ class BookingController extends Controller
     }
 
     /**
+     * Booking Details
+     *
+     * @param int $id
+     * @return JsonResponse
+     */
+    public function show(int $id = 0): JsonResponse
+    {
+        $booking = $this->service->findOrFail($id);
+        return $this->returnJsonResponse(
+            data: $this->transformModel($booking, BookingTransformer::class)['data'] ?? [],
+            onlyData: true
+        );
+    }
+
+
+    /**
      * Create New Booking
      *
      * @param CreateRequest $request
@@ -93,9 +109,9 @@ class BookingController extends Controller
     {
         return $this->returnJsonResponse(
             data: $this->transformModel(
-                $this->service->updateBooking(Auth::id(), $request->validated()),
-                BookingTransformer::class
-            )['data'] ?? [],
+            $this->service->updateBooking(Auth::id(), $request->validated()),
+            BookingTransformer::class
+        )['data'] ?? [],
             onlyData: true,
         );
     }
