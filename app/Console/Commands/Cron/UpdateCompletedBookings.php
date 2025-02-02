@@ -4,7 +4,6 @@ namespace App\Console\Commands\Cron;
 
 use App\Enums\Booking\StatusEnum;
 use App\Services\BookingService;
-use App\Services\UserService;
 use Illuminate\Console\Command;
 
 class UpdateCompletedBookings extends Command
@@ -37,7 +36,7 @@ class UpdateCompletedBookings extends Command
     /**
      * Execute the console command.
      */
-    public function handle()
+    public function handle(): void
     {
         $statuses = [StatusEnum::CONFIRMED->value, StatusEnum::PENDING->value];
 
@@ -56,15 +55,15 @@ class UpdateCompletedBookings extends Command
             if ($currentDate > $bookingDate) {
                 // If booking was yesterday or earlier, mark it as completed
                 $newStatus = StatusEnum::COMPLETED->value;
-            } elseif ($currentDate == $bookingDate) {
+            } elseif ($currentDate === $bookingDate) {
                 // If booking is today, determine if the time has passed
                 $currentSlot = ($currentHour >= 6 && $currentHour < 12) ? 'morning'
                     : (($currentHour >= 12 && $currentHour < 18) ? 'afternoon'
                         : (($currentHour >= 18 && $currentHour < 24) ? 'evening' : null));
 
-                if ($bookingTime === 'morning' && $currentSlot !== 'morning') {
+                if ('morning' === $bookingTime && 'morning' !== $currentSlot) {
                     $newStatus = StatusEnum::COMPLETED->value;
-                } elseif ($bookingTime === 'afternoon' && $currentSlot === 'evening') {
+                } elseif ('afternoon' === $bookingTime && 'evening' === $currentSlot) {
                     $newStatus = StatusEnum::COMPLETED->value;
                 } else {
                     continue; // Skip if the booking time hasn't passed yet
@@ -75,7 +74,7 @@ class UpdateCompletedBookings extends Command
 
             // If status was pending, mark as rejected, otherwise mark as completed
             $booking->update([
-                'status' => $booking->status === StatusEnum::PENDING
+                'status' => StatusEnum::PENDING === $booking->status
                     ? StatusEnum::REJECTED->value
                     : $newStatus
             ]);

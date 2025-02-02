@@ -107,7 +107,7 @@ class User extends Authenticatable implements MustVerifyEmail
      */
     public function getFreelancerCurrentStatusAttribute(): string
     {
-        if (!$this->country || empty($this->country->timezones)) {
+        if ( ! $this->country || empty($this->country->timezones)) {
             return 'available';
         }
 
@@ -120,7 +120,7 @@ class User extends Authenticatable implements MustVerifyEmail
             : (($hour >= 12 && $hour < 18) ? 'afternoon'
                 : (($hour >= 18 && $hour < 24) ? 'evening' : null));
 
-        if (!$currentSlot) {
+        if ( ! $currentSlot) {
             return 'available'; // No bookings considered for midnight hours
         }
 

@@ -8,4 +8,4 @@ Artisan::command('inspire', function (): void {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote')->hourly();
 
-Schedule::command(\App\Console\Commands\Cron\UpdateCompletedBookings::class)->everyTenMinutes();
+Schedule::command(App\Console\Commands\Cron\UpdateCompletedBookings::class)->everyTenMinutes();
