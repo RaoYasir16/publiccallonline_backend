@@ -108,7 +108,7 @@ class User extends Authenticatable implements MustVerifyEmail
     public function getFreelancerCurrentStatusAttribute(): string
     {
         if (!$this->country || empty($this->country->timezones)) {
-            return 'active'; // Default to active if timezone data is missing
+            return 'available';
         }
 
         $timeZone = $this->country->timezones[0]['zoneName'];
@@ -121,14 +121,14 @@ class User extends Authenticatable implements MustVerifyEmail
                 : (($hour >= 18 && $hour < 24) ? 'evening' : null));
 
         if (!$currentSlot) {
-            return 'active'; // No bookings considered for midnight hours
+            return 'available'; // No bookings considered for midnight hours
         }
 
         return $this->freelancerBookings()
             ->where('status', StatusEnum::CONFIRMED) // Adjust status field as per your database structure
             ->where('date', $currentDate) // Ensure the booking is for today
             ->where('time', $currentSlot) // Check if booking matches the time slot
-            ->exists() ? 'busy' : 'active';
+            ->exists() ? 'busy' : 'available';
     }
 
 
