@@ -30,8 +30,8 @@ class FreelancerTransformer extends TransformerAbstract
             'country' => $model->country?->name,
             'member_since' => $model->freelancerDetail?->created_at ? Carbon::parse($model->freelancerDetail?->created_at)->format("Y") : "N/A",
             // Location
-            'longitude' => $model->location?->longitude,
-            'latitude' => $model->location?->latitude,
+            'longitude' => $model->location ? $model->location->longitude : $model->city->longitude,
+            'latitude' => $model->location ? $model->location->latitude : $model->city->latitude,
             // Current Stats
             'current_status' => $model->freelancer_current_status ?? 'active',
             // Stats
