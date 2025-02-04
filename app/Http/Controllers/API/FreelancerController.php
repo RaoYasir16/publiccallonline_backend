@@ -42,4 +42,18 @@ class FreelancerController extends Controller
             onlyData: true
         );
     }
+
+    /**
+     * Freelancer Details
+     *
+     * @param int $id
+     * @return JsonResponse
+     */
+    public function show(int $id = 0): JsonResponse
+    {
+        return $this->returnJsonResponse(
+            data: $this->transformModel($this->service->findOrFail($id), new FreelancerTransformer())['data'],
+            onlyData: true,
+        );
+    }
 }

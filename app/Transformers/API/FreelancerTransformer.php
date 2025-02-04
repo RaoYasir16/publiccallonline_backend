@@ -10,6 +10,7 @@ use League\Fractal\TransformerAbstract;
 class FreelancerTransformer extends TransformerAbstract
 {
     use TransformData;
+
     /**
      * A Fractal transformer.
      *
@@ -37,6 +38,28 @@ class FreelancerTransformer extends TransformerAbstract
             'average_rating' => 2,
             'total_jobs' => 10,
             'portfolio' => $this->transformCollection($model->portfolio, FreelancerPortfolioTransformer::class)['data'],
+            'reviews' => [
+                [
+                    'id' => 1,
+                    'comment' => "This is comment 1",
+                    'stars' => 4,
+                    'user_id' => 21,
+                    'user_name' => "John Doe",
+                    'freelancer_id' => 35,
+                    'freelancer_name' => $model->name,
+                    'created_at' => "31-01-2025"
+                ],
+                [
+                    'id' => 2,
+                    'comment' => "This is comment 1",
+                    'stars' => 3,
+                    'user_id' => 17,
+                    'user_name' => "John Doe",
+                    'freelancer_id' => 35,
+                    'freelancer_name' => $model->name,
+                    'created_at' => "31-01-2025"
+                ]
+            ],
         ];
     }
 }
