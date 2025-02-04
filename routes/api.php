@@ -36,7 +36,7 @@ Route::middleware('auth:sanctum')->group(function (): void {
     Route::prefix('freelancers')->group(function (): void {
         // Freelancers
         Route::get('/', [App\Http\Controllers\API\FreelancerController::class, 'index']);
-        Route::get('/{id}', [App\Http\Controllers\API\FreelancerController::class, 'show']);
+        Route::get('/show/{id}', [App\Http\Controllers\API\FreelancerController::class, 'show']);
 
         // Portfolio
         Route::prefix('portfolio')->group(function (): void {
