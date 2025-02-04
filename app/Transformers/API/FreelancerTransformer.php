@@ -25,10 +25,10 @@ class FreelancerTransformer extends TransformerAbstract
             'phone' => (string)$model->phone,
             'email' => (string)$model->email,
             'image' => (string)$model->profile_picture_url,
-            'about' => $model->freelancerDetail->about,
+            'about' => $model->freelancerDetail?->about,
             'category' => $model->freelancerDetail?->category?->name,
             'country' => $model->country?->name,
-            'member_since' => Carbon::parse($model->freelancerDetail->created_at)->format("Y"),
+            'member_since' => $model->freelancerDetail?->created_at ? Carbon::parse($model->freelancerDetail?->created_at)->format("Y") : "N/A",
             // Location
             'longitude' => $model->location?->longitude,
             'latitude' => $model->location?->latitude,
