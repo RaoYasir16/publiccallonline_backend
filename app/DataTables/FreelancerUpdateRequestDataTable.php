@@ -47,7 +47,7 @@ class FreelancerUpdateRequestDataTable extends DataTable
     public function html(): HtmlBuilder
     {
         return $this->builder()
-            ->setTableId('freelancers-table')
+            ->setTableId('freelancers-update-request-table')
             ->columns($this->getColumns())
             ->minifiedAjax()
             ->dom(TablePartials::domStyle())
