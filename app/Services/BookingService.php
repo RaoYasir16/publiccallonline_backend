@@ -81,7 +81,7 @@ class BookingService extends BaseService
             DB::beginTransaction();
             $booking = $this->findOrFail($data['booking_id']);
 
-            if (StatusEnum::PENDING === $booking->status) {
+            if (StatusEnum::PENDING === $booking->status || StatusEnum::CONFIRMED === $booking->status) {
                 if ($booking->user_id === $userId) {
                     // User can only Cancel the appointment or update Attachments or Description
                     if (isset($data['status']) && $data['status'] !== StatusEnum::CANCELLED->value) {
