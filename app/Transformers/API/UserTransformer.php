@@ -45,6 +45,7 @@ class UserTransformer extends TransformerAbstract
             'image' => (string)$model->profile_picture_url,
             'fcm_token' => (string)$model->fcm_token,
             'freelancer_request_status' => "no-request",
+            'freelancer_request_note' => "",
             'about' => "",
             'category_id' => -1,
         ];
@@ -65,6 +66,7 @@ class UserTransformer extends TransformerAbstract
                 $data['about'] = $freelancerRequest->data['about'] ?? $data['about'];
                 $data['category_id'] = $freelancerRequest->data['category_id'] ?? $data['category_id'];
                 $data['freelancer_request_status'] = $freelancerRequest->status->value ?? $data['freelancer_request_status'];
+                $data['freelancer_request_note'] = $freelancerRequest->notes;
             }
         }
     }
@@ -106,6 +108,7 @@ class UserTransformer extends TransformerAbstract
             if ($freelancerDetail) {
                 $data['about'] = $freelancerDetail->about ?? $data['about'];
                 $data['category_id'] = $freelancerDetail->category_id ?? $data['category_id'];
+                $data['whatsapp_number'] = $freelancerDetail->whatsapp_number ?? "";
                 $data['freelancer_request_status'] = RequestStatusEnum::APPROVED->value;
             }
         }
