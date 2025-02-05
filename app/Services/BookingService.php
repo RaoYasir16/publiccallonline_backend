@@ -113,7 +113,7 @@ class BookingService extends BaseService
                 } elseif ($booking->freelancer_id === $userId) {
                     // Freelancer can only Accept or Reject a pending appointment
                     if (isset($data['status'])) {
-                        if ( ! in_array($data['status'], [StatusEnum::CONFIRMED->value, StatusEnum::REJECTED->value], true)) {
+                        if ( ! in_array($data['status'], [StatusEnum::CONFIRMED->value, StatusEnum::REJECTED->value, StatusEnum::CONFIRMED->value], true)) {
                             throw new Exception('You are not allowed to update the booking status.');
                         }
                         $booking = $this->update($booking->id, ['status' => $data['status']]);
