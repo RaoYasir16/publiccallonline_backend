@@ -44,8 +44,8 @@ class UserTransformer extends TransformerAbstract
             'user_type' => (string)$model->user_type->value,
             'image' => (string)$model->profile_picture_url,
             'fcm_token' => (string)$model->fcm_token,
-            'freelancer_request_status' => null,
-            'about' => null,
+            'freelancer_request_status' => "no-request",
+            'about' => "",
             'category_id' => -1,
         ];
     }
