@@ -4,7 +4,7 @@ namespace App\Transformers\API;
 
 use App\Trait\TransformData;
 use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Model;
+use http\Client\Curl\User;
 use League\Fractal\TransformerAbstract;
 
 class FreelancerTransformer extends TransformerAbstract
@@ -14,13 +14,14 @@ class FreelancerTransformer extends TransformerAbstract
     /**
      * A Fractal transformer.
      *
-     * @param Model $model
+     * @param User $model
      * @return array
      */
-    public function transform(Model $model): array
+    public function transform(User $model): array
     {
         return [
             'id' => (int)$model->id,
+            'freelancer_id' => (string)$model->freelancer_id,
             'name' => (string)$model->name,
             'phone' => (string)$model->phone,
             'email' => (string)$model->email,
@@ -36,7 +37,7 @@ class FreelancerTransformer extends TransformerAbstract
             // Current Stats
             'current_status' => (string)$model->freelancer_current_status ?? 'active',
             // Stats
-            'average_rating' => (float)$model->reviews->avg('rating'),
+            'average_rating' => round($model->reviews->avg('rating'), 2),
             'total_jobs' => (int)$model->freelancerBookings->count(),
             // details
             'portfolio' => (array)$this->transformCollection($model->portfolio, FreelancerPortfolioTransformer::class)['data'],

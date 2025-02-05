@@ -58,6 +58,15 @@ class User extends Authenticatable implements MustVerifyEmail
     ];
 
     /**
+     * The accessors to append to the model's array form.
+     *
+     * @var array
+     */
+    protected $appends = [
+        'freelancer_id',
+    ];
+
+    /**
      * Get Profile Picture Url
      *
      * @return string
@@ -107,7 +116,7 @@ class User extends Authenticatable implements MustVerifyEmail
      */
     public function getFreelancerCurrentStatusAttribute(): string
     {
-        if ( ! $this->country || empty($this->country->timezones)) {
+        if (!$this->country || empty($this->country->timezones)) {
             return 'available';
         }
 
@@ -120,7 +129,7 @@ class User extends Authenticatable implements MustVerifyEmail
             : (($hour >= 12 && $hour < 18) ? 'afternoon'
                 : (($hour >= 18 && $hour < 24) ? 'evening' : null));
 
-        if ( ! $currentSlot) {
+        if (!$currentSlot) {
             return 'available'; // No bookings considered for midnight hours
         }
 
@@ -215,5 +224,15 @@ class User extends Authenticatable implements MustVerifyEmail
             'status' => UserStatus::class,
             'user_type' => UserTypeEnum::class,
         ];
+    }
+
+    /**
+     * Generate Freelancer Id
+     *
+     * @return string
+     */
+    public function getFreelancerIdAttribute(): string
+    {
+        return "PCO-F-" . str_pad((string)$this->id, 4, '0', STR_PAD_LEFT);
     }
 }
