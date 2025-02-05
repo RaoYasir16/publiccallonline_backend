@@ -47,10 +47,7 @@ class UserController extends Controller
     public function show(Request $request): JsonResponse
     {
         $user = $request->user();
-        $relations = ['country', 'city', 'location'];
-        if (UserTypeEnum::CUSTOMER === $user->user_type) {
-            $relations[] = 'freelancerRegistrationRequest';
-        }
+        $relations = ['country', 'city', 'location', 'freelancerRegistrationRequest'];
         $user->load($relations);
         return $this->returnJsonResponse(
             data: $this->transformModel($user, new UserTransformer())['data']
