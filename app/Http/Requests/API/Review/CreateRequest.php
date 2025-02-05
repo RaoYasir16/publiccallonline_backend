@@ -8,7 +8,6 @@ use App\Services\ReviewService;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Validation\Rules\Enum;
 
 class CreateRequest extends FormRequest
 {
@@ -38,15 +37,15 @@ class CreateRequest extends FormRequest
                     $booking = app()->make(BookingService::class)->findOrFail($value);
                     $reviewService = app()->make(ReviewService::class);
 
-                    if (!$booking) {
+                    if ( ! $booking) {
                         return $fail(__('Invalid booking.'));
                     }
 
-                    if ($booking->status !== StatusEnum::COMPLETED) {
+                    if (StatusEnum::COMPLETED !== $booking->status) {
                         return $fail(__('Booking must be completed to give a review/rating.'));
                     }
 
-                    if (!in_array($this->taker_id, [$booking->user_id, $booking->freelancer_id])) {
+                    if ( ! in_array($this->taker_id, [$booking->user_id, $booking->freelancer_id])) {
                         return $fail(__('Invalid taker ID.'));
                     }
 

@@ -8,7 +8,6 @@ use App\Services\ReviewService;
 use App\Trait\TransformData;
 use App\Transformers\API\ReviewTransformer;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class ReviewController extends Controller
