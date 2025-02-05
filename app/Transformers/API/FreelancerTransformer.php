@@ -2,9 +2,9 @@
 
 namespace App\Transformers\API;
 
+use App\Models\User;
 use App\Trait\TransformData;
 use Carbon\Carbon;
-use http\Client\Curl\User;
 use League\Fractal\TransformerAbstract;
 
 class FreelancerTransformer extends TransformerAbstract
