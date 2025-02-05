@@ -120,7 +120,7 @@ class BookingService extends BaseService
                     }
                 }
             } else {
-                throw new Exception('Booking cannot be updated.');
+                throw new Exception('Booking cannot be updated.', 400);
             }
 
             DB::commit();
