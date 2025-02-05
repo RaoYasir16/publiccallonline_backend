@@ -23,12 +23,12 @@ class FreelancerDataTable extends DataTable
     public function dataTable(QueryBuilder $query): EloquentDataTable
     {
         return (new EloquentDataTable($query))
-            ->editColumn('updated_at', fn(User $user) => Carbon::parse($user->updated_at)->format('Y-m-d H:i a'))
-            ->editColumn('basic_details', fn($query) => $this->basicDetails($query))
-            ->editColumn('avg_rating', fn($query) => round($query->reviews->avg('rating'), 2))
-            ->editColumn('jobs_done', fn($query) => $query->freelancerBookings->where('status', StatusEnum::COMPLETED)->count())
-            ->editColumn('status', fn($query) => "<div class='badge {$query->status->color()}'>{$query->status->label()}</div>")
-            ->editColumn('contact', fn($query) => "<b>Email: </b><a href='mailto:{$query->email}'>{$query->email}</a><br><b>Phone: </b> {$query->phone}")
+            ->editColumn('updated_at', fn (User $user) => Carbon::parse($user->updated_at)->format('Y-m-d H:i a'))
+            ->editColumn('basic_details', fn ($query) => $this->basicDetails($query))
+            ->editColumn('avg_rating', fn ($query) => round($query->reviews->avg('rating'), 2))
+            ->editColumn('jobs_done', fn ($query) => $query->freelancerBookings->where('status', StatusEnum::COMPLETED)->count())
+            ->editColumn('status', fn ($query) => "<div class='badge {$query->status->color()}'>{$query->status->label()}</div>")
+            ->editColumn('contact', fn ($query) => "<b>Email: </b><a href='mailto:{$query->email}'>{$query->email}</a><br><b>Phone: </b> {$query->phone}")
             ->addColumn('action', 'admin.freelancers.action')
             ->rawColumns(['action', 'status', 'basic_details', 'contact'])
             ->setRowId('id');
@@ -93,11 +93,11 @@ class FreelancerDataTable extends DataTable
         return "
                 <div class='d-flex align-items-center'>
                     <div class='avatar avatar-lg me-2'>
-                        <img loading='lazy' src='$query->profile_picture_url' alt='Avatar' class='rounded-circle' />
+                        <img loading='lazy' src='{$query->profile_picture_url}' alt='Avatar' class='rounded-circle' />
                     </div>
                     <div>
-                        <p class='mb-0'><b>ID: </b> $query->freelancer_id</p>
-                        <p class='mb-0'><b>Name: </b> $query->name</p>
+                        <p class='mb-0'><b>ID: </b> {$query->freelancer_id}</p>
+                        <p class='mb-0'><b>Name: </b> {$query->name}</p>
                     </div>
                 </div>";
     }
