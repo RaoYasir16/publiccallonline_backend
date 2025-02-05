@@ -66,4 +66,13 @@ Route::middleware('auth:sanctum')->group(function (): void {
         Route::post('/update', [App\Http\Controllers\API\BookingController::class, 'update']);
     });
 
+
+    // Review
+    Route::prefix('reviews')->group(function (): void {
+        Route::post('/store', [App\Http\Controllers\API\ReviewController::class, 'store']);
+        Route::get('/booking/{booking_id?}', [App\Http\Controllers\API\ReviewController::class, 'bookingReviews']);
+        Route::get('/freelancer/{freelancer_id?}', [App\Http\Controllers\API\ReviewController::class, 'freelancerReviews']);
+        Route::get('/user/{user_id?}', [App\Http\Controllers\API\ReviewController::class, 'userReviews']);
+    });
+
 });
