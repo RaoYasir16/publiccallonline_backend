@@ -51,8 +51,9 @@ class FreelancerController extends Controller
      */
     public function show(int $id = 0): JsonResponse
     {
+        $freelancer = $this->service->findOrFail($id, ['portfolio', 'reviews', 'freelancerDetail']);
         return $this->returnJsonResponse(
-            data: $this->transformModel($this->service->findOrFail($id), new FreelancerTransformer())['data'],
+            data: $this->transformModel($freelancer, new FreelancerTransformer())['data'],
             onlyData: true,
         );
     }

@@ -61,7 +61,7 @@ class BookingController extends Controller
      */
     public function show(int $id = 0): JsonResponse
     {
-        $booking = $this->service->findOrFail($id);
+        $booking = $this->service->findOrFail($id, ['user', 'freelancer', 'reviews']);
         return $this->returnJsonResponse(
             data: $this->transformModel($booking, BookingTransformer::class)['data'] ?? [],
             onlyData: true

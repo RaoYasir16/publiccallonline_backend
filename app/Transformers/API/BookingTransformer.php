@@ -3,11 +3,14 @@
 namespace App\Transformers\API;
 
 use App\Models\Booking;
+use App\Trait\TransformData;
 use Illuminate\Support\Facades\Storage;
 use League\Fractal\TransformerAbstract;
 
 class BookingTransformer extends TransformerAbstract
 {
+    use TransformData;
+
     /**
      * @param Booking $booking
      * @return array
@@ -33,6 +36,9 @@ class BookingTransformer extends TransformerAbstract
             'freelancer_id' => $booking->freelancer_id,
             'freelancer_name' => $booking->freelancer->name,
             'freelancer_image' => (string)$booking->freelancer->profile_picture_url,
+
+            // reviews
+            'reviews' => $this->transformCollection($booking->reviews, ReviewTransformer::class)['data']
         ];
     }
 }

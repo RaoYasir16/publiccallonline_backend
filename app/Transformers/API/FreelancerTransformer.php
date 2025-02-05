@@ -25,42 +25,22 @@ class FreelancerTransformer extends TransformerAbstract
             'phone' => (string)$model->phone,
             'email' => (string)$model->email,
             'image' => (string)$model->profile_picture_url,
-            'about' => $model->freelancerDetail?->about,
-            'category' => $model->freelancerDetail?->category?->name,
-            'country' => $model->country?->name,
-            'city' => $model->city?->name,
-            'member_since' => $model->freelancerDetail?->created_at ? Carbon::parse($model->freelancerDetail?->created_at)->format("Y") : "N/A",
+            'about' => (string)$model->freelancerDetail?->about,
+            'category' => (string)$model->freelancerDetail?->category?->name,
+            'country' => (string)$model->country?->name,
+            'city' => (string)$model->city?->name,
+            'member_since' => (string)$model->freelancerDetail?->created_at ? Carbon::parse($model->freelancerDetail?->created_at)->format("Y") : "N/A",
             // Location
             'longitude' => (float)($model->location ? $model->location->longitude : $model->city->longitude),
             'latitude' => (float)($model->location ? $model->location->latitude : $model->city->latitude),
             // Current Stats
-            'current_status' => $model->freelancer_current_status ?? 'active',
+            'current_status' => (string)$model->freelancer_current_status ?? 'active',
             // Stats
-            'average_rating' => 2,
-            'total_jobs' => 10,
-            'portfolio' => $this->transformCollection($model->portfolio, FreelancerPortfolioTransformer::class)['data'],
-            'reviews' => [
-                [
-                    'id' => 1,
-                    'comment' => "This is comment 1",
-                    'stars' => 4,
-                    'user_id' => 21,
-                    'user_name' => "John Doe",
-                    'freelancer_id' => 35,
-                    'freelancer_name' => $model->name,
-                    'created_at' => "31-01-2025"
-                ],
-                [
-                    'id' => 2,
-                    'comment' => "This is comment 1",
-                    'stars' => 3,
-                    'user_id' => 17,
-                    'user_name' => "John Doe",
-                    'freelancer_id' => 35,
-                    'freelancer_name' => $model->name,
-                    'created_at' => "31-01-2025"
-                ]
-            ],
+            'average_rating' => (float)$model->reviews->avg('rating'),
+            'total_jobs' => (int)$model->freelancerBookings->count(),
+            // details
+            'portfolio' => (array)$this->transformCollection($model->portfolio, FreelancerPortfolioTransformer::class)['data'],
+            'reviews' => (array)$this->transformCollection($model->reviews->sortByDesc('id')->take(3), ReviewTransformer::class)['data'],
         ];
     }
 }

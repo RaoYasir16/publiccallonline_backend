@@ -193,6 +193,16 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
     /**
+     * Relationship with Reviews Gotten
+     *
+     * @return HasMany
+     */
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(Review::class, 'taker_id');
+    }
+
+    /**
      * Get the attributes that should be cast.
      *
      * @return array<string, string>

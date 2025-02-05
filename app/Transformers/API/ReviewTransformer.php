@@ -15,7 +15,7 @@ class ReviewTransformer extends TransformerAbstract
     {
         return [
             'id' => (int)$review->id,
-            'rating' => (int)$review->id,
+            'rating' => (int)$review->rating,
             'comment' => (string)$review->comment,
             'booking_id' => (int)$review->booking_id,
             'giver_id' => (int)$review->giver_id,

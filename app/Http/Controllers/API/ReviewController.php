@@ -42,22 +42,6 @@ class ReviewController extends Controller
     }
 
     /**
-     * Booking Reviews
-     *
-     * @param int $bookingId
-     * @return JsonResponse
-     */
-    public function bookingReviews(int $bookingId = 0): JsonResponse
-    {
-        $reviews = $this->service->allWhere([['booking_id', '=', $bookingId]], ['giver', 'taker']);
-
-        return $this->returnJsonResponse(
-            data: $this->transformCollection($reviews, ReviewTransformer::class)['data'],
-            onlyData: true
-        );
-    }
-
-    /**
      * Freelancer Reviews
      *
      * @param int $freelancerId
