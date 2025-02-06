@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\API;
 
+use App\Enums\Booking\StatusEnum;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\API\Freelancer\BookingListRequest;
 use App\Services\BookingService;
@@ -39,7 +40,14 @@ class FreelancerBookingController extends Controller
         $conditions = [
             ['freelancer_id', '=', Auth::id()],
         ];
-        if (isset($validatedData['status'])) {
+        if ($validatedData['status'] == 'history') {
+            $conditions[] = ['status', 'IN', [
+                StatusEnum::CANCELLED->value,
+                StatusEnum::REJECTED->value,
+                StatusEnum::COMPLETED->value
+            ]];
+
+        } else {
             $conditions[] = ['status', '=', $validatedData['status']];
         }
 
