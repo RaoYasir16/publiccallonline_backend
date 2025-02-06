@@ -25,8 +25,9 @@ class BookingRequest extends FormRequest
      */
     public function rules(): array
     {
+        $status = implode(',', array_merge(array_column(StatusEnum::cases(), 'value'), ['history']));
         return [
-            'status' => ['nullable', new Enum(StatusEnum::class)],
+            'status' => 'required|in:' . $status,
             'limit' => 'nullable|integer',
             'offset' => 'nullable|integer',
         ];

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\API;
 
+use App\Enums\Booking\StatusEnum;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\API\Booking\BookingRequest;
 use App\Http\Requests\API\Booking\CreateRequest;
@@ -42,7 +43,10 @@ class BookingController extends Controller
         $conditions = [
             ['user_id', '=', Auth::id()],
         ];
-        if (isset($validatedData['status'])) {
+        if ($validatedData['status'] == 'history') {
+            $conditions[] = ['status', '!=', StatusEnum::PENDING->value];
+            $conditions[] = ['status', '!=', StatusEnum::CONFIRMED->value];
+        } else {
             $conditions[] = ['status', '=', $validatedData['status']];
         }
         $bookings = $this->service->allPaginated($validatedData['limit'] ?? 10, $conditions, [], $validatedData['offset'] ?? null);
