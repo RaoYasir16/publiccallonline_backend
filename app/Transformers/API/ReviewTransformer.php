@@ -24,7 +24,7 @@ class ReviewTransformer extends TransformerAbstract
             'taker_id' => (int)$review->taker_id,
             'taker_name' => (string)$review->taker?->name ?? "N/A",
             'taker_image' => (string)$review->taker->profile_picture_url,
-            'created_at' => (string)$review->created_at
+            'created_at' => (string)$review->created_at->diffForHumans(),
         ];
     }
 }
