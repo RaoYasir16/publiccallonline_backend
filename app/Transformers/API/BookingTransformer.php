@@ -34,6 +34,7 @@ class BookingTransformer extends TransformerAbstract
 
             // Freelancer Details
             'freelancer_id' => $booking->freelancer_id,
+            'freelancer_view_id' => $booking->freelancer->freelancer_id,
             'freelancer_name' => $booking->freelancer->name,
             'freelancer_image' => (string)$booking->freelancer->profile_picture_url,
 
