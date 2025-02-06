@@ -29,17 +29,19 @@ class BookingTransformer extends TransformerAbstract
 
             // User Details
             'user_id' => $booking->user_id,
-            'user_name' => $booking->user->name,
+            'user_name' => (string)$booking->user->name,
             'user_image' => (string)$booking->user->profile_picture_url,
 
             // Freelancer Details
             'freelancer_id' => $booking->freelancer_id,
-            'freelancer_view_id' => $booking->freelancer->freelancer_id,
-            'freelancer_name' => $booking->freelancer->name,
+            'freelancer_view_id' => (string)$booking->freelancer->freelancer_id,
+            'freelancer_name' => (string)$booking->freelancer->name,
             'freelancer_image' => (string)$booking->freelancer->profile_picture_url,
 
             // reviews
-            'reviews' => $this->transformCollection($booking->reviews, ReviewTransformer::class)['data']
+            'freelancer_review' => (boolean)$booking->reviews->where('giver_id', $booking->freelancer_id)->first(),
+            'user_review' => (boolean)$booking->reviews->where('giver_id', $booking->user_id)->first(),
+            'reviews' => $this->transformCollection($booking->reviews, ReviewTransformer::class)['data'],
         ];
     }
 }
