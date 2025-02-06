@@ -41,12 +41,8 @@ class FreelancerBookingController extends Controller
             ['freelancer_id', '=', Auth::id()],
         ];
         if ($validatedData['status'] == 'history') {
-            $conditions[] = ['status', 'IN', [
-                StatusEnum::CANCELLED->value,
-                StatusEnum::REJECTED->value,
-                StatusEnum::COMPLETED->value
-            ]];
-
+            $conditions[] = ['status', '!=', StatusEnum::PENDING->value];
+            $conditions[] = ['status', '!=', StatusEnum::CONFIRMED->value];
         } else {
             $conditions[] = ['status', '=', $validatedData['status']];
         }
