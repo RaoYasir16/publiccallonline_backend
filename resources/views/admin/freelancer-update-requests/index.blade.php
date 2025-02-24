@@ -51,7 +51,7 @@
 
     <script type="text/javascript">
         // routes
-        const EDIT_ROUTE = '{{ route('admin.freelancer-requests.edit', '_ID_') }}'
+        const EDIT_ROUTE = '{{ route('admin.freelancer-update-requests.edit', '_ID_') }}'
 
         // elements
         const EDIT_BUTTON = '.edit-item'
@@ -59,7 +59,7 @@
         const MODAL_INNER = '#modalInner'
         const MODAL_INNER_LOADER = '#modalInnerLoader'
         const MODAL_FORM = "#modalForm"
-        const DATATABLE = '#freelancers-table'
+        const DATATABLE = '#freelancers-update-request-table'
         const CSRF_TOKEN = '{{ csrf_token() }}'
 
         $(document).ready(() => {

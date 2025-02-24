@@ -65,7 +65,7 @@ class FreelancerDataTable extends DataTable
     public function getColumns(): array
     {
         return [
-            Column::computed('basic_details')->addClass('d-flex'),
+            Column::computed('basic_details')->addClass('d-flex')->searchable(true),
             Column::computed('contact'),
             Column::computed('freelancer_detail.category.name')->title('Category'),
             Column::computed('avg_rating'),
@@ -101,4 +101,6 @@ class FreelancerDataTable extends DataTable
                     </div>
                 </div>";
     }
+
+    pu
 }

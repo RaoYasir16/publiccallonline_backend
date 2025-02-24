@@ -9,15 +9,8 @@
                'name' => 'status',
                'label' => "Status",
                'required' => true,
-               'options' => \App\Enums\Freelancer\RequestStatusEnum::cases(),
+               'options' => \App\Enums\Freelancer\RequestStatusEnum::profileUpdateCases(),
                'value' => isset($item) ? $item->status : "",
-           ])
-    </div>
-    <div class="col-md-12">
-        @include('admin.partials.textarea.textarea-field', [
-               'name' => 'notes',
-               'value' => isset($item) ? $item->notes : "",
-               'label' => "Notes",
            ])
     </div>
     <div class="col-12 text-center">
