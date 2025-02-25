@@ -5,6 +5,7 @@ namespace App\Http\Controllers\API;
 use App\Enums\User\UserTypeEnum;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\API\User\DisableRequest;
+use App\Http\Requests\API\User\FcmTokenRequest;
 use App\Http\Requests\API\User\UpdateRequest;
 use App\Services\FreelancerProfileUpdateRequestService;
 use App\Services\UserService;
@@ -92,6 +93,20 @@ class UserController extends Controller
             $user->temporary_disabled = (bool)$request->validated()['temporary_disabled'];
             $user->save();
         }
+        return $this->returnJsonResponse();
+    }
+
+    /**
+     * Update FCM Token
+     *
+     * @param FcmTokenRequest $request
+     * @return JsonResponse
+     */
+    public function updateFcmToken(FcmTokenRequest $request): JsonResponse
+    {
+        $user = $request->user();
+        $user->fcm_token = $request->validated()['fcm_token'];
+        $user->save();
         return $this->returnJsonResponse();
     }
 }
