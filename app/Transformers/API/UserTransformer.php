@@ -48,6 +48,7 @@ class UserTransformer extends TransformerAbstract
             'freelancer_request_note' => "",
             'about' => "",
             'category_id' => -1,
+            'temporary_disabled' => false,
         ];
     }
 
@@ -110,6 +111,7 @@ class UserTransformer extends TransformerAbstract
                 $data['category_id'] = $freelancerDetail->category_id ?? $data['category_id'];
                 $data['whatsapp_number'] = $freelancerDetail->whatsapp_number ?? "";
                 $data['freelancer_request_status'] = RequestStatusEnum::APPROVED->value;
+                $data['temporary_disabled'] = (bool)$model->temporary_disabled;
             }
         }
     }

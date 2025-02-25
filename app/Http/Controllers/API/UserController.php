@@ -4,6 +4,7 @@ namespace App\Http\Controllers\API;
 
 use App\Enums\User\UserTypeEnum;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\API\User\DisableRequest;
 use App\Http\Requests\API\User\UpdateRequest;
 use App\Services\FreelancerProfileUpdateRequestService;
 use App\Services\UserService;
@@ -76,5 +77,21 @@ class UserController extends Controller
         $this->service->updateUser($request->validated(), Auth::id());
 
         return $this->returnJsonResponse("Profile Updated Successfully");
+    }
+
+    /**
+     * Temporary Disabled
+     *
+     * @param DisableRequest $request
+     * @return JsonResponse
+     */
+    public function temporaryDisabled(DisableRequest $request): JsonResponse
+    {
+        $user = $request->user();
+        if ($user && UserTypeEnum::FREELANCER === $user?->user_type) {
+            $user->temporary_disabled = (bool)$request->validated()['temporary_disabled'];
+            $user->save();
+        }
+        return $this->returnJsonResponse();
     }
 }
