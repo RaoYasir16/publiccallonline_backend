@@ -7,7 +7,6 @@ use App\Enums\User\UserTypeEnum;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Validation\Rules\Enum;
 
 class BookingListRequest extends FormRequest
 {

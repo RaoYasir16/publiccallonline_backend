@@ -26,8 +26,7 @@ class FreelancerProfileUpdateRequestService extends BaseService
     public function __construct(
         FreelancerProfileUpdateRequestRepository $baseRepository,
         UserService                              $userService
-    )
-    {
+    ) {
         parent::__construct($baseRepository);
         $this->userService = $userService;
     }
@@ -47,7 +46,7 @@ class FreelancerProfileUpdateRequestService extends BaseService
             ['status', '=', RequestStatusEnum::PENDING->value],
         ]);
 
-        if (!empty($data['image'])) {
+        if ( ! empty($data['image'])) {
             // TODO::Remove old image
             $data['profile_picture'] = Storage::disk('public')->put(FreelancerProfileUpdateRequest::PROFILE_PICTURE_STORAGE_DIRECTORY, $data['image']);
             unset($data['image']);
@@ -62,7 +61,7 @@ class FreelancerProfileUpdateRequestService extends BaseService
                 return null !== $value && '' !== $value; // Filter out null and empty string values
             });
 
-            if (!count($validData)) {
+            if ( ! count($validData)) {
                 throw new Exception('Invalid Data provided', 422);
             }
             $mergedData = array_replace($exitingPendingRequest->data, $validData);
@@ -85,7 +84,7 @@ class FreelancerProfileUpdateRequestService extends BaseService
         $updateRequest = $this->findOrFail($requestId);
         try {
             DB::beginTransaction();
-            if ($updateRequest->status === RequestStatusEnum::APPROVED) {
+            if (RequestStatusEnum::APPROVED === $updateRequest->status) {
                 throw  new Exception('Request already approved', 422);
             }
 
@@ -126,10 +125,10 @@ class FreelancerProfileUpdateRequestService extends BaseService
                     $freelancerDetailsPayload['whatsapp_number'] = $dataToUpdate['whatsapp_number'];
                 }
                 $user = $updateRequest->user();
-                if (!empty($userPayload)) {
+                if ( ! empty($userPayload)) {
                     $user->update($userPayload);
                 }
-                if (!empty($freelancerDetailsPayload)) {
+                if ( ! empty($freelancerDetailsPayload)) {
                     $user->freelancerDetail()->update($freelancerDetailsPayload);
                 }
             }

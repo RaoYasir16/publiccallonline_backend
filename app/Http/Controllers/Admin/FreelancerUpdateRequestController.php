@@ -42,7 +42,7 @@ class FreelancerUpdateRequestController extends Controller
      */
     public function edit(string $id): JsonResponse
     {
-        if (!request()->ajax()) {
+        if ( ! request()->ajax()) {
             abort(404);
         }
         $item = $this->service->findOrFail($id);
@@ -63,7 +63,7 @@ class FreelancerUpdateRequestController extends Controller
      */
     public function update(FreelancerProfileUpdateRequest $request, string $id): JsonResponse
     {
-        if (!request()->ajax()) {
+        if ( ! request()->ajax()) {
             abort(404);
         }
 

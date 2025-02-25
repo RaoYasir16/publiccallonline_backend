@@ -43,7 +43,7 @@ class BookingController extends Controller
         $conditions = [
             ['user_id', '=', Auth::id()],
         ];
-        if ($validatedData['status'] == 'history') {
+        if ('history' === $validatedData['status']) {
             $conditions[] = ['status', '!=', StatusEnum::PENDING->value];
             $conditions[] = ['status', '!=', StatusEnum::CONFIRMED->value];
         } else {

@@ -3,8 +3,6 @@
 namespace App\Http\Requests\Admin;
 
 use App\Enums\Freelancer\RequestStatusEnum;
-use App\Enums\StatusEnum;
-use App\Enums\User\UserTypeEnum;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;

@@ -39,8 +39,8 @@ class BookingTransformer extends TransformerAbstract
             'freelancer_image' => (string)$booking->freelancer->profile_picture_url,
 
             // reviews
-            'freelancer_review' => (boolean)$booking->reviews->where('giver_id', $booking->freelancer_id)->first(),
-            'user_review' => (boolean)$booking->reviews->where('giver_id', $booking->user_id)->first(),
+            'freelancer_review' => (bool)$booking->reviews->where('giver_id', $booking->freelancer_id)->first(),
+            'user_review' => (bool)$booking->reviews->where('giver_id', $booking->user_id)->first(),
             'reviews' => $this->transformCollection($booking->reviews, ReviewTransformer::class)['data'],
         ];
     }

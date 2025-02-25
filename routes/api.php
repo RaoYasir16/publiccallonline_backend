@@ -32,6 +32,13 @@ Route::middleware('auth:sanctum')->group(function (): void {
     // Update Location
     Route::post('/update-location', [App\Http\Controllers\API\UserLocationController::class, 'update']);
 
+    Route::group(['prefix' => 'address'], function (): void {
+        Route::get('list', [App\Http\Controllers\API\AddressController::class, 'index']);
+        Route::post('store', [App\Http\Controllers\API\AddressController::class, 'store']);
+        Route::put('update/{id}', [App\Http\Controllers\API\AddressController::class, 'update']);
+        Route::delete('delete/{id}', [App\Http\Controllers\API\AddressController::class, 'destroy']);
+    });
+
     // Freelancer
     Route::prefix('freelancers')->group(function (): void {
         // Freelancers
