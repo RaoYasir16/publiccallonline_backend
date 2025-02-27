@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 // Config API
 Route::get('config', [App\Http\Controllers\API\ConfigController::class, 'index']);
 
+
 // Countries and cities
 Route::get('countries', [App\Http\Controllers\API\CountryController::class, 'countries']);
 Route::get('country/cities', [App\Http\Controllers\API\CountryController::class, 'cities']);
@@ -23,6 +24,10 @@ Route::prefix('auth')->group(function (): void {
     Route::put('reset-password', [App\Http\Controllers\API\Auth\PasswordResetController::class, 'resetPassword']);
 });
 Route::middleware('auth:sanctum')->group(function (): void {
+
+    // Google Map
+    Route::get('mapapi/geocode-api', [App\Http\Controllers\API\GoogleMapController::class, 'geocodeApi']);
+
     // Users Routs
     Route::get('/user', [App\Http\Controllers\API\UserController::class, 'show']);
     Route::post('/update-profile', [App\Http\Controllers\API\UserController::class, 'update']);
