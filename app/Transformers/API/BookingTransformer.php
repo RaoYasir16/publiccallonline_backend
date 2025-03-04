@@ -26,6 +26,7 @@ class BookingTransformer extends TransformerAbstract
             'description' => $booking->description,
             'attachments_url' => asset(Storage::disk('public')->url("")),
             'attachments' => $booking->attachments,
+            'address' => $this->transformModel($booking->address, new UserAddressTransformer())['data'],
 
             // User Details
             'user_id' => $booking->user_id,

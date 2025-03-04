@@ -30,6 +30,7 @@ class CreateRequest extends FormRequest
             'date' => 'required|date',
             'time' => ['required', new Enum(TimeEnum::class)],
             'description' => 'nullable|string',
+            'address_id' => 'required|exists:user_addresses,id',
             'attachments' => 'nullable|array',
             'attachments.*' => 'nullable|file|max:5000',
         ];

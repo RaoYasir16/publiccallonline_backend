@@ -35,6 +35,7 @@ class BookingController extends Controller
     /**
      * User's Bookings
      *
+     * @param BookingRequest $request
      * @return JsonResponse
      */
     public function index(BookingRequest $request): JsonResponse
@@ -49,7 +50,12 @@ class BookingController extends Controller
         } else {
             $conditions[] = ['status', '=', $validatedData['status']];
         }
-        $bookings = $this->service->allPaginated($validatedData['limit'] ?? 10, $conditions, [], $validatedData['offset'] ?? null);
+        $bookings = $this->service->allPaginated(
+            $validatedData['limit'] ?? 10,
+            $conditions,
+            ['user', 'freelancer', 'reviews', 'address'],
+            $validatedData['offset'] ?? null
+        );
 
         return $this->returnJsonResponse(
             data: $this->transformCollection($bookings, BookingTransformer::class)['data'] ?? [],
@@ -65,7 +71,7 @@ class BookingController extends Controller
      */
     public function show(int $id = 0): JsonResponse
     {
-        $booking = $this->service->findOrFail($id, ['user', 'freelancer', 'reviews']);
+        $booking = $this->service->findOrFail($id, ['user', 'freelancer', 'reviews', 'address']);
         return $this->returnJsonResponse(
             data: $this->transformModel($booking, BookingTransformer::class)['data'] ?? [],
             onlyData: true
@@ -82,6 +88,7 @@ class BookingController extends Controller
     public function create(CreateRequest $request): JsonResponse
     {
         $booking = $this->service->createBooking($request->validated(), Auth::id());
+        $booking->load('address');
         return $this->returnJsonResponse(
             data: $this->transformModel($booking, BookingTransformer::class)['data'] ?? [],
             onlyData: true

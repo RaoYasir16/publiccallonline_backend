@@ -24,6 +24,7 @@ class Booking extends Model
     protected $fillable = [
         'user_id',
         'freelancer_id',
+        'address_id',
         'date',
         'time',
         'status',
@@ -89,6 +90,11 @@ class Booking extends Model
     public function reviews(): HasMany
     {
         return $this->hasMany(Review::class, 'booking_id');
+    }
+
+    public function address(): BelongsTo
+    {
+        return $this->belongsTo(UserAddress::class, 'address_id');
     }
 
     /**
