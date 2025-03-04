@@ -87,4 +87,17 @@ Route::middleware('auth:sanctum')->group(function (): void {
         Route::get('/user/{user_id?}', [App\Http\Controllers\API\ReviewController::class, 'userReviews']);
     });
 
+    // Chat
+    Route::prefix('chats')->group(function (): void {
+        Route::get('/', [App\Http\Controllers\API\Chat\ChatController::class, 'index']);
+        Route::post('/', [App\Http\Controllers\API\Chat\ChatController::class, 'store']);
+        Route::get('/{chat}', [App\Http\Controllers\API\Chat\ChatController::class, 'show']);
+        Route::delete('/{chat}', [App\Http\Controllers\API\Chat\ChatController::class, 'destroy']);
+
+        // Chat Message Endpoints
+        Route::get('/{chat}/messages', [APP\Http\Controllers\API\Chat\ChatMessageController::class, 'index']);
+        Route::post('/{chat}/messages', [APP\Http\Controllers\API\Chat\ChatMessageController::class, 'store']);
+        Route::post('/messages/{message}/read', [APP\Http\Controllers\API\Chat\ChatMessageController::class, 'markAsRead']);
+    });
+
 });
