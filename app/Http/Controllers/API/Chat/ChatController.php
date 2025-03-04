@@ -14,6 +14,9 @@ class ChatController extends Controller
 {
     use TransformData;
 
+    /**
+     * @var ChatService $chatService
+     */
     protected ChatService $chatService;
 
     /**

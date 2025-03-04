@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Spatie\Activitylog\LogOptions;
 use Spatie\Activitylog\Traits\LogsActivity;
 
@@ -47,11 +47,11 @@ class ChatMessage extends Model
 
     /**
      * Relation with Attachments
-     * @return HasMany
+     * @return HasOne
      */
-    public function attachments(): HasMany
+    public function attachment(): HasOne
     {
-        return $this->hasMany(ChatMessageAttachment::class, 'message_id');
+        return $this->hasOne(ChatMessageAttachment::class, 'chat_message_id');
     }
 
     /**

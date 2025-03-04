@@ -20,7 +20,7 @@ class ChatMessageAttachment extends Model
      * @var array<int, string>
      */
     protected $fillable = [
-        'message_id',
+        'chat_message_id',
         'file_path',
         'file_type'
     ];

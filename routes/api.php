@@ -95,9 +95,8 @@ Route::middleware('auth:sanctum')->group(function (): void {
         Route::delete('/{chat}', [App\Http\Controllers\API\Chat\ChatController::class, 'destroy']);
 
         // Chat Message Endpoints
-        Route::get('/{chat}/messages', [APP\Http\Controllers\API\Chat\ChatMessageController::class, 'index']);
-        Route::post('/{chat}/messages', [APP\Http\Controllers\API\Chat\ChatMessageController::class, 'store']);
-        Route::post('/messages/{message}/read', [APP\Http\Controllers\API\Chat\ChatMessageController::class, 'markAsRead']);
+        Route::get('/{chat}/messages', [App\Http\Controllers\API\Chat\ChatMessageController::class, 'index']);
+        Route::post('/{chat}/messages', [App\Http\Controllers\API\Chat\ChatMessageController::class, 'store']);
     });
 
 });
