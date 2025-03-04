@@ -49,6 +49,7 @@ class UserTransformer extends TransformerAbstract
             'about' => "",
             'category_id' => -1,
             'temporary_disabled' => false,
+            'freelancer_profile_update_request' => ""
         ];
     }
 
@@ -112,6 +113,13 @@ class UserTransformer extends TransformerAbstract
                 $data['whatsapp_number'] = $freelancerDetail->whatsapp_number ?? "";
                 $data['freelancer_request_status'] = RequestStatusEnum::APPROVED->value;
                 $data['temporary_disabled'] = (bool)$model->temporary_disabled;
+            }
+        }
+
+        if ($model->relationLoaded('freelancerProfileUpdateRequest')) {
+            $latestRequest = $model->freelancerProfileUpdateRequest()->latest()->first();
+            if ($latestRequest) {
+                $data['freelancer_profile_update_request'] = $latestRequest->status;
             }
         }
     }

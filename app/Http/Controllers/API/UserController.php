@@ -54,6 +54,7 @@ class UserController extends Controller
             $relations[] = 'freelancerRegistrationRequest';
         } else {
             $relations[] = 'freelancerDetail';
+            $relations[] = 'freelancerProfileUpdateRequest';
         }
         $user->load($relations);
         return $this->returnJsonResponse(

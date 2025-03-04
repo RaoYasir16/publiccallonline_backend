@@ -212,6 +212,16 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
     /**
+     * Relationship with freelancer profile update request
+     *
+     * @return HasMany
+     */
+    public function freelancerProfileUpdateRequest(): HasMany
+    {
+        return $this->hasMany(FreelancerProfileUpdateRequest::class);
+    }
+
+    /**
      * Generate Freelancer Id
      *
      * @return string

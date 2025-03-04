@@ -101,6 +101,4 @@ class FreelancerDataTable extends DataTable
                     </div>
                 </div>";
     }
-
-    pu
 }
