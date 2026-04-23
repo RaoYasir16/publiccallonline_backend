@@ -17,7 +17,8 @@ class GoogleMapController extends Controller
      */
     public function geocodeApi(GeoCodeRequest $request): mixed
     {
-        $apiKey = "AIzaSyAwEmv3whQry4abe7SnIuPS4ttniNdkLuI";
+       // $apiKey = "AIzaSyAwEmv3whQry4abe7SnIuPS4ttniNdkLuI";
+        $apiKey = "AIzaSyBfylxhx2Q3_PeEF6--cx966SeA8junELg";
         $response = Http::get('https://maps.googleapis.com/maps/api/geocode/json?latlng=' . $request->validated()['lat'] . ',' . $request->validated()['lng'] . '&key=' . $apiKey);
 
         return $response->json();

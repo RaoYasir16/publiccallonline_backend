@@ -7,6 +7,8 @@ use App\Repositories\FreelancerPortfolioRepository;
 use Exception;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Auth;
+
 
 class FreelancerPortfolioService extends BaseService
 {
@@ -47,7 +49,7 @@ class FreelancerPortfolioService extends BaseService
     {
         $portfolio = $this->findOrFail($portfolioId);
 
-        if ($portfolio->freelancer_id !== $freelancerId) {
+        if ((int)$portfolio->freelancer_id !== $freelancerId) {
             throw new Exception("You don't have permission to perform this action", 422);
         }
 

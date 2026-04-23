@@ -9,16 +9,16 @@
                         <h5 class="card-title mb-0 text-uppercase">
                             Freelancers
                         </h5>
-                        <small class="text-muted">
-                            <button
-                                id="create-new"
-                                type="button"
-                                class="btn btn-primary"
-                                data-bs-toggle="modal"
-                                data-bs-target="#modal">
-                                Create New
-                            </button>
-                        </small>
+                        <!--<small class="text-muted">-->
+                        <!--    <button-->
+                        <!--        id="create-new"-->
+                        <!--        type="button"-->
+                        <!--        class="btn btn-primary"-->
+                        <!--        data-bs-toggle="modal"-->
+                        <!--        data-bs-target="#modal">-->
+                        <!--        Create New-->
+                        <!--    </button>-->
+                        <!--</small>-->
                     </div>
                 </div>
             </div>

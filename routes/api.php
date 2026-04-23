@@ -2,6 +2,16 @@
 
 use Illuminate\Support\Facades\Route;
 
+
+// prefix freelancer 
+Route::get('freelancers/categories/freelancer/rating',[App\Http\Controllers\API\FreelancerController::class,'getFreelancersrating']);
+Route::get('freelancers/categories/rating',[App\Http\Controllers\API\FreelancerController::class,'getCategoryByRating']);
+Route::get('freelancers/categories/freelancer',[App\Http\Controllers\API\FreelancerController::class,'getFreelancersByCategory']);
+// Freelancer Categories
+ Route::get('freelancers/categories', [App\Http\Controllers\API\FreelancerCategoryController::class, 'index']);
+  // Google Map
+// Route::get('mapapi/geocode-api', [App\Http\Controllers\API\GoogleMapController::class, 'geocodeApi']);
+
 // Config API
 Route::get('config', [App\Http\Controllers\API\ConfigController::class, 'index']);
 
@@ -9,6 +19,7 @@ Route::get('config', [App\Http\Controllers\API\ConfigController::class, 'index']
 // Countries and cities
 Route::get('countries', [App\Http\Controllers\API\CountryController::class, 'countries']);
 Route::get('country/cities', [App\Http\Controllers\API\CountryController::class, 'cities']);
+Route::get('/banner',[App\Http\Controllers\BannerController::class,'userBanner']);
 
 // Authentication APIs
 Route::prefix('auth')->group(function (): void {
@@ -30,7 +41,7 @@ Route::middleware('auth:sanctum')->group(function (): void {
         Route::post('delete', [App\Http\Controllers\API\DeleteAccountController::class, 'deleteAccount']);
     });
 
-    // Google Map
+    // // Google Map
     Route::get('mapapi/geocode-api', [App\Http\Controllers\API\GoogleMapController::class, 'geocodeApi']);
 
     // Users Routs
@@ -56,6 +67,16 @@ Route::middleware('auth:sanctum')->group(function (): void {
         // Freelancers
         Route::get('/', [App\Http\Controllers\API\FreelancerController::class, 'index']);
         Route::get('/show/{id}', [App\Http\Controllers\API\FreelancerController::class, 'show']);
+        
+         // get a freelancer against the Category
+        // Route::get('/categories/freelancer',[App\Http\Controllers\API\FreelancerController::class,'getFreelancersByCategory']);
+        
+        // get all freelancer by rating
+        // Route::get('/categories/freelancer/rating',[App\Http\Controllers\API\FreelancerController::class,'getFreelancersrating']);
+        
+         // Get category by Rating 
+            //   Route::get('/categories/rating',[App\Http\Controllers\API\FreelancerController::class,'getCategoryByRating']);
+
 
         // Portfolio
         Route::prefix('portfolio')->group(function (): void {
@@ -67,7 +88,7 @@ Route::middleware('auth:sanctum')->group(function (): void {
         // Freelancer Request
         Route::post('/register', [App\Http\Controllers\API\FreelancerRequestController::class, 'index']);
         // Freelancer Categories
-        Route::get('/categories', [App\Http\Controllers\API\FreelancerCategoryController::class, 'index']);
+        // Route::get('/categories', [App\Http\Controllers\API\FreelancerCategoryController::class, 'index']);
 
         // Bookings
         Route::prefix('bookings')->group(function (): void {

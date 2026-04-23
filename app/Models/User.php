@@ -83,7 +83,7 @@ class User extends Authenticatable implements MustVerifyEmail
      */
     public function freelancerRegistrationRequest(): HasOne
     {
-        return $this->hasOne(FreelancerRequest::class);
+        return $this->hasOne(FreelancerRequest::class)->latestOfMany();
     }
 
     /**
@@ -222,4 +222,13 @@ class User extends Authenticatable implements MustVerifyEmail
             'user_type' => UserTypeEnum::class,
         ];
     }
+    
+    //     public function freelancerDetail()
+    // {
+    //     return $this->hasOne(FreelancerDetail::class, 'user_id');
+    // }
+    // public function reviews()
+    // {
+    //     return $this->hasMany(Review::class, 'user_id');
+    // }
 }

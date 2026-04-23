@@ -49,4 +49,9 @@ class FreelancerCategory extends Model
         }
         return asset('assets/admin/img/no-category-icon.png');
     }
+    
+     public function freelancers()
+    {
+        return $this->hasMany(FreelancerDetail::class, 'category_id');
+    }
 }
